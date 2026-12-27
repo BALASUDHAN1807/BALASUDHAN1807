@@ -1,4 +1,4 @@
-name: Activity gauge
+name: Activity chart
 
 on:
   schedule:
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install fonttools brotli
-      - run: python build.py activity "$RUNNER_TEMP/activity.svg"
+      - run: python build.py activity "$RUNNER_TEMP/activity"
         env:
           GITHUB_TOKEN: ${{ github.token }}
       # The picture goes on its own branch, in one commit that is replaced every day.
@@ -31,7 +31,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan output
           git rm -rfq .
-          cp "$RUNNER_TEMP/activity.svg" activity.svg
-          git add activity.svg
-          git commit -qm "Activity gauge"
+          cp "$RUNNER_TEMP"/activity/*.svg .
+          git add activity.svg activity-dark.svg
+          git commit -qm "Activity chart"
           git push -f origin output
