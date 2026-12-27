@@ -2,10 +2,10 @@
 
     pip install fonttools brotli
     python build.py                    the banner and the project tiles, into assets/
-    python build.py activity OUT.svg   the activity gauge, from GitHub's own numbers (needs GITHUB_TOKEN)
+    python build.py activity OUT.svg   the activity signal, from GitHub's own numbers (needs GITHUB_TOKEN)
 
-The page is one machine. The name is cut through a steel plate and the light behind it comes on letter by
-letter. The nine tiles are wired to each other: eight projects feed the core in the middle.
+The page is an assistant's display. In the banner a messy signal settles down and becomes a name. The nine
+tiles are cut from one big dial: eight projects go round the assistant in the middle.
 """
 
 import json
@@ -21,14 +21,14 @@ from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).parent
 USER = "BALASUDHAN1807"
-VOID, IRON, STEEL, EDGE, SILVER = "#0C0D0F", "#1B1D21", "#2C2F35", "#5B616B", "#D6DADF"
-UNLIT, RED, EMBER = "#3A0C09", "#F5301F", "#FFB4A3"
+DEEP, PANEL, LINE = "#06141D", "#0B2230", "#1D5068"
+CYAN, PALE, AMBER = "#4CCDF2", "#DDF5FD", "#FFB84D"
 
-FONT = TTFont(HERE / "fonts" / "saira-stencil-one.woff2")
+FONT = TTFont(HERE / "fonts" / "chakra-petch-600.woff2")
 GLYPHS, CMAP, UNITS = FONT.getGlyphSet(), FONT.getBestCmap(), FONT["head"].unitsPerEm
 
 
-def letters(words: str, x: float, y: float, size: float, anchor: str = "middle") -> list[tuple[float, str]]:
+def letters(words: str, x: float, y: float, size: float, anchor: str = "middle", more: str = "") -> list[tuple[float, str]]:
     """Each letter as a shape, because GitHub does not load fonts for pictures. Gives (centre, svg) pairs."""
     scale = size / UNITS
     widths = [GLYPHS[CMAP[ord(c)]].width * scale for c in words]
@@ -38,13 +38,13 @@ def letters(words: str, x: float, y: float, size: float, anchor: str = "middle")
         pen = SVGPathPen(GLYPHS, ntos=lambda v: f"{v:.0f}")
         GLYPHS[CMAP[ord(c)]].draw(pen)
         if pen.getCommands():
-            out.append((at + width / 2, f'<path transform="translate({at:.1f} {y:.1f}) scale({scale:.4f} {-scale:.4f})" d="{pen.getCommands()}"/>'))
+            out.append((at + width / 2, f'<path{more} transform="translate({at:.1f} {y:.1f}) scale({scale:.4f} {-scale:.4f})" d="{pen.getCommands()}"/>'))
         at += width
     return out
 
 
 def text(words: str, x: float, y: float, size: float, fill: str, anchor: str = "middle") -> str:
-    return f'<g fill="{fill}">{"".join(shape for _, shape in letters(words, x, y, size, anchor))}</g>'
+    return f'<g fill="{fill}">{"".join(s for _, s in letters(words, x, y, size, anchor))}</g>'
 
 
 def circle(x, y, r, fill="none", stroke="none", width=0, more="") -> str:
@@ -52,87 +52,104 @@ def circle(x, y, r, fill="none", stroke="none", width=0, more="") -> str:
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}"{line}{more}/>'
 
 
-def rect(x, y, w, h, fill, r=0, more="") -> str:
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"{more}/>'
+def rect(x, y, w, h, fill, r=0, stroke="none", width=0) -> str:
+    line = f' stroke="{stroke}" stroke-width="{width}"' if width else ""
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}"{line}/>'
 
 
-def shape(points, fill="none", stroke="none", width=0) -> str:
-    line = f' stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round"' if width else ""
-    return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" fill="{fill}"{line}/>'
-
-
-def wire(points, stroke=RED, width=4.0, cap="round") -> str:
+def wire(points, stroke=CYAN, width=3.0, more="") -> str:
     path = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    return f'<polyline points="{path}" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linecap="{cap}" stroke-linejoin="round"/>'
+    return f'<polyline points="{path}" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"{more}/>'
 
 
-def bolt(x, y, r=6) -> str:
-    a = math.radians((x * 7 + y * 13) % 180)  # no two bolts are turned the same way
-    dx, dy = r * 0.6 * math.cos(a), r * 0.6 * math.sin(a)
-    return circle(x, y + 1, r, VOID) + circle(x, y, r, EDGE) + circle(x, y, r - 1.5, "#434850") + wire([(x - dx, y - dy), (x + dx, y + dy)], VOID, 1.6)
+def shape(points, fill="none", stroke=CYAN, width=3.0) -> str:
+    return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round"/>'
 
 
-def cut_box(x, y, w, h, cut) -> list:
-    """A box with its corners cut off, each by its own amount: top left, top right, bottom right, bottom left."""
-    a, b, c, d = cut
-    return [(x + a, y), (x + w - b, y), (x + w, y + b), (x + w, y + h - c), (x + w - c, y + h), (x + d, y + h), (x, y + h - d), (x, y + a)]
+def arc(x, y, r, start, end, stroke, width) -> str:
+    """Part of a ring, clockwise from ``start`` to ``end`` in degrees. 0 is at the top."""
+    a, b = math.radians(start - 90), math.radians(end - 90)
+    big = int(end - start > 180)
+    return (f'<path d="M{x + r * math.cos(a):.1f} {y + r * math.sin(a):.1f}A{r:.1f} {r:.1f} 0 {big} 1 {x + r * math.cos(b):.1f} {y + r * math.sin(b):.1f}" '
+            f'fill="none" stroke="{stroke}" stroke-width="{width}"/>')  # fmt: skip
 
 
-DEFS = (
-    f'<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3F47"/><stop offset=".5" stop-color="{STEEL}"/>'
-    f'<stop offset="1" stop-color="{IRON}"/></linearGradient>'
-    f'<linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A52"/><stop offset="1" stop-color="#DE1A10"/></linearGradient>'
-    '<filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
-)
+def ticks(x, y, r, length, count, stroke, width) -> str:
+    out = ""
+    for i in range(count):
+        a, long = math.tau * i / count, length * (1.8 if i % 5 == 0 else 1)
+        out += f"M{x + r * math.cos(a):.1f} {y + r * math.sin(a):.1f}L{x + (r + long) * math.cos(a):.1f} {y + (r + long) * math.sin(a):.1f}"
+    return f'<path d="{out}" stroke="{stroke}" stroke-width="{width}"/>'
+
+
+def corners(x, y, w, h, arm, stroke=CYAN, width=2.5) -> str:
+    a, b = x + w, y + h
+    return "".join(wire(p, stroke, width) for p in (
+        [(x, y + arm), (x, y), (x + arm, y)], [(a - arm, y), (a, y), (a, y + arm)], [(a, b - arm), (a, b), (a - arm, b)], [(x + arm, b), (x, b), (x, b - arm)]))  # fmt: skip
+
+
+GLOW = '<filter id="glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>'
+TURN = "@keyframes turn{to{transform:rotate(360deg)}}@keyframes back{to{transform:rotate(-360deg)}}@keyframes breathe{50%{opacity:.55}}"
 
 
 def picture(path: Path, width: float, height: float, title: str, body: str, style: str = "", defs: str = "") -> None:
     path.parent.mkdir(exist_ok=True)
-    style = f"<style>{style}</style>" if style else ""
+    # Without motion every picture shows its finished state
+    style = f"<style>@media (prefers-reduced-motion:no-preference){{{style}}}</style>" if style else ""
     path.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" role="img" aria-label="{title}"><title>{title}</title>'
-        f"{style}<defs>{DEFS}{defs}</defs>{body}</svg>\n"
+        f"{style}<defs>{GLOW}{defs}</defs>{body}</svg>\n"
     )
+
+
+def assistant(x, y, r) -> tuple[str, str]:
+    """The assistant: a bright centre and rings that turn. Gives the drawing and its motion."""
+    body = circle(x, y, r * 0.5, CYAN, more=' opacity=".35" filter="url(#glow)"')
+    # One part of the ring for each project
+    ring = "".join(arc(x, y, r, 45 * i + 4, 45 * i + 41, CYAN if i else AMBER, r * 0.07) for i in range(8))
+    body += f'<g class="a">{ring}</g><g class="b">{ticks(x, y, r * 0.76, r * 0.05, 60, CYAN, 1.5)}</g>'
+    body += f'<g class="c">{arc(x, y, r * 0.62, 20, 150, PALE, 2)}{arc(x, y, r * 0.62, 200, 330, PALE, 2)}</g>'
+    body += circle(x, y, r * 0.46, PANEL, CYAN, 2) + f'<g class="d">{circle(x, y, r * 0.3, CYAN)}{circle(x, y, r * 0.2, PALE)}</g>'
+    spin = "".join(f".{c}{{transform-origin:{x:g}px {y:g}px;animation:{how} {s}s linear infinite}}" for c, how, s in (("a", "turn", 60), ("b", "back", 90), ("c", "turn", 14)))
+    return body, TURN + spin + ".d{animation:breathe 4s ease-in-out infinite}"
 
 
 # ---------------------------------------------------------------- the banner
 def banner() -> None:
-    w, h = 960, 260
-    outline = cut_box(3, 3, w - 6, h - 6, (46, 22, 46, 22))
-    body = shape(outline, "url(#plate)", EDGE, 3)
-    # Seams between the plates, and the vents at both ends
-    body += "".join(wire(p, VOID, 3) + wire([(x, y + 2) for x, y in p], "#4A4F58", 1) for p in (
-        [(3, 58), (150, 58), (176, 34), (560, 34), (580, 4)], [(957, 200), (806, 200), (782, 224), (400, 224), (380, 256)]))  # fmt: skip
-    for i in range(5):
-        x, y = 806 + i * 24, 20
-        body += shape([(x + 14, y), (x + 24, y), (x + 10, y + 24), (x, y + 24)], VOID) + shape([(x + 10, y + 7), (x + 18, y + 7), (x + 11, y + 19), (x + 3, y + 19)], UNLIT)
-        x, y = 60 + i * 24, 218
-        body += shape([(x + 14, y), (x + 24, y), (x + 10, y + 24), (x, y + 24)], VOID) + shape([(x + 10, y + 7), (x + 18, y + 7), (x + 11, y + 19), (x + 3, y + 19)], UNLIT)
-    body += "".join(bolt(x, y) for x, y in ((66, 30), (24, 80), (24, 206), (936, 58), (936, 180), (894, 230), (330, 18), (630, 242)))
+    w, h, left, right, middle = 960, 260, 262, 922, 104
+    body = rect(1, 1, w - 2, h - 2, DEEP, 10, LINE, 2)
+    dial, style = assistant(130, 130, 98)
+    body += dial + wire([(232, 130), (244, 130), (256, 118)], LINE, 2)
 
-    name = letters("BALASUDHAN R", w / 2, 156, 117)
-    cut = "".join(s for _, s in name)
-    left, right = name[0][0] - 34, name[-1][0] + 34
-    start, sweep = 0.7, 2.6
-    style, glow, lit = "", "", ""
+    # The messy signal: many waves at once, with sharp jumps
+    noisy = []
+    for i in range(221):
+        t = i / 220
+        wild = math.sin(i * 0.9) * 0.5 + math.sin(i * 2.3 + 1) * 0.35 + math.sin(i * 0.37 + 2) * 0.5 + (0.9 if i % 29 == 0 else 0) - (0.8 if i % 37 == 5 else 0)
+        noisy.append((left + t * (right - left), middle + 46 * wild * math.sin(math.pi * t) ** 0.6))
+    body += f'<g id="noise" opacity="0">{wire(noisy, AMBER, 2.2)}</g>'
+
+    name = letters("Balasudhan R", left - 5, 132, 102, "start", ' pathLength="1"')
+    glow = "".join(s for _, s in name)
+    body += f'<g id="glow1" fill="{CYAN}" filter="url(#glow)" opacity=".45">{glow}</g><g id="fill" fill="{PALE}">{glow}</g>'
+    style += "@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
     for i, (x, s) in enumerate(name):
-        style += f"#l{i},#g{i}{{animation:on .7s {start + sweep * (x - left) / (right - left):.2f}s both}}"
-        lit += f'<g id="l{i}">{s}</g>'
-        glow += f'<g id="g{i}">{s}</g>'
-    body += f'<g fill="#6A707A" transform="translate(1.5 2.5)">{cut}</g><g fill="{VOID}" transform="translate(-1.5 -2)">{cut}</g><g fill="{UNLIT}">{cut}</g>'
-    body += f'<g fill="{RED}" filter="url(#glow)" opacity=".5">{glow}</g><g fill="url(#hot)">{lit}</g>'
+        body += f'<g id="n{i}" fill="none" stroke="{CYAN}" stroke-width="16" stroke-dasharray="1">{s}</g>'
+        style += f"#n{i}{{animation:trace 1.1s {1.5 + 0.9 * (x - left) / (right - left):.2f}s ease-out backwards}}"
 
-    # The scanner that lights the letters runs in a slot under them, then keeps watch
-    slot_y, eye = 178, 74
-    body += rect(left - 6, slot_y - 6, right - left + 12, 12, "#6A707A", 6) + rect(left - 6, slot_y - 7, right - left + 12, 12, VOID, 6)
-    travel = right - left - eye
-    body += f'<g id="eye">{rect(left, slot_y - 5, eye, 8, RED, 4)}{rect(left + eye / 2 - 13, slot_y - 3, 26, 4, "#FFE3DC", 2)}</g>'
-    style = (
-        "@media (prefers-reduced-motion:no-preference){@keyframes on{0%{opacity:0}25%{opacity:1}40%{opacity:.35}100%{opacity:1}}"
-        f"@keyframes go{{to{{transform:translateX({travel:.0f}px)}}}}@keyframes watch{{from{{transform:translateX({travel:.0f}px)}}to{{transform:translateX(0)}}}}{style}"
-        f"#eye{{animation:go {sweep}s {start}s linear backwards,watch 4.5s {start + sweep}s ease-in-out infinite alternate}}}}"
+    # The same signal afterwards: one calm wave
+    period = 66
+    calm = [(left - period + i * 3, 176 + 9 * math.sin(math.tau * i * 3 / period)) for i in range(int((right - left + 2 * period) / 3))]
+    body += f'<g clip-path="url(#band)"><g id="calm">{wire(calm, CYAN, 2.5)}</g></g>'
+    body += text("Messy signals in, useful software out.", left, 224, 25, CYAN, "start")
+    style += (
+        "@keyframes settle{0%{opacity:0;transform:scaleY(.2)}12%,55%{opacity:1;transform:scaleY(1)}65%{transform:scaleY(.7)}72%{transform:scaleY(1.1)}100%{opacity:0;transform:scaleY(0)}}"
+        f"#noise{{transform-origin:0 {middle}px;animation:settle 2.2s ease-in-out both}}"
+        "@keyframes show{from{opacity:0}}#fill{animation:show .8s 2.9s backwards}#glow1{animation:show 1.2s 3s backwards}"
+        f"@keyframes flow{{to{{transform:translateX({period}px)}}}}#calm{{animation:show .8s 2.6s backwards,flow 3s linear infinite}}"
     )
-    picture(HERE / "assets" / "banner.svg", w, h, "Balasudhan R, cut out of a steel plate and lit from behind in red", body, style)
+    defs = f'<clipPath id="band"><rect x="{left}" y="150" width="{right - left}" height="52"/></clipPath>'
+    picture(HERE / "assets" / "banner.svg", w, h, "Balasudhan R. Messy signals in, useful software out.", body, style, defs)
 
 
 # ---------------------------------------------------------------- what each project looks like, around 0, 0
@@ -142,100 +159,94 @@ def hand() -> str:
          (-5, -68), (-5, -86), (18, -9), (23, -42), (26, -60), (28, -76), (38, 4), (48, -20), (54, -35), (59, -49)]  # fmt: skip
     bones = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [0, 17, 18, 19, 20], [5, 9, 13, 17]]
     tips = {4, 8, 12, 16, 20}
-    out = "".join(wire([p[i] for i in b], EDGE, 17) for b in bones) + "".join(wire([p[i] for i in b], IRON, 13) for b in bones)
-    out += "".join(wire([p[i] for i in b], SILVER, 2.5) for b in bones)
-    return out + "".join(circle(x, y, 7 if i in tips else 4.5, RED if i in tips else SILVER) for i, (x, y) in enumerate(p))
+    return "".join(wire([p[i] for i in b]) for b in bones) + "".join(circle(x, y, 8 if i in tips else 5, AMBER if i in tips else DEEP, CYAN, 0 if i in tips else 3) for i, (x, y) in enumerate(p))
 
 
 def chip() -> str:
-    pins = "".join(rect(-49 + 22 * i, -74, 10, 148, EDGE, 1) + rect(-74, -49 + 22 * i, 148, 10, EDGE, 1) for i in range(5))
-    body = rect(-58, -58, 116, 116, IRON, 4, f' stroke="{EDGE}" stroke-width="2"') + circle(-43, -43, 5, EDGE)
-    a, b, c, d = -26, -40, 38, 40
-    frame = [((a, b + 14), (a, b), (a + 14, b)), ((c - 14, b), (c, b), (c, b + 14)), ((c, d - 14), (c, d), (c - 14, d)), ((a + 14, d), (a, d), (a, d - 14))]
-    return pins + body + "".join(wire(k, SILVER, 3.5) for k in frame) + wire([(-8, -25), (8, -8), (1, 5), (22, 24)], RED, 6)
+    pins = "".join(wire(p) for i in range(5) for k in [-40 + 20 * i] for p in ([(k, -54), (k, -74)], [(k, 54), (k, 74)], [(-54, k), (-74, k)], [(54, k), (74, k)]))
+    grid = "".join(wire([(-54, k), (54, k)], LINE, 1.5) + wire([(k, -54), (k, 54)], LINE, 1.5) for k in (-27, 0, 27))
+    return pins + rect(-54, -54, 108, 108, PANEL, 3) + grid + rect(-54, -54, 108, 108, "none", 3, CYAN, 3) + corners(-22, -34, 58, 72, 13, AMBER, 4) + wire([(-6, -20), (9, -6), (3, 6), (22, 24)], AMBER, 5)
 
 
-def vault() -> str:
-    """A safe door with the rupee sign on it."""
-    out = circle(0, 0, 80, IRON, EDGE, 3) + "".join(bolt(68 * math.cos(math.tau * i / 12), 68 * math.sin(math.tau * i / 12), 5) for i in range(12))
-    out += circle(0, 0, 54, VOID, EDGE, 2)
-    sign = '<path d="M-25-34H27M-25-14H27M-25-34H-8A20 20 0 0 1-8 6H-24L14 38" '
-    return out + sign + f'fill="none" stroke="{RED}" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>'
+def coin() -> str:
+    out = circle(0, 0, 78, "none", CYAN, 3) + ticks(0, 0, 60, 6, 60, CYAN, 2) + circle(0, 0, 50, PANEL, CYAN, 2)
+    return out + f'<path d="M-22-30H23M-22-12H23M-22-30H-7A18 18 0 0 1-7 6H-21L13 35" fill="none" stroke="{AMBER}" stroke-width="7" stroke-linecap="square"/>'
 
 
 def heat() -> str:
-    sun = circle(0, -20, 34, RED)
-    rays = "".join(wire([((44 + 0) * math.cos(a), -20 + 44 * math.sin(a)), (r * math.cos(a), -20 + r * math.sin(a))], RED if i % 2 == 0 else SILVER, 4)
-                   for i in range(16) for a in [math.tau * i / 16] for r in [62 if i % 2 == 0 else 54])  # fmt: skip
-    blocks = ((-84, 26, 42), (-56, 32, 68), (-22, 22, 36), (2, 28, 58), (32, 24, 76), (58, 28, 46))
-    town = "".join(rect(x, 80 - t, w, t, IRON, 0, f' stroke="{EDGE}" stroke-width="2"') for x, w, t in blocks)
-    return sun + rays + town + "".join(rect(x + 7, 88 - t + 14 * k, w - 14, 4, SILVER) for x, w, t in blocks for k in range(int(t // 22)))
+    out = circle(0, -8, 34, PANEL, AMBER, 4)
+    for i in range(24):  # each ray is one hour of the day, longest in the afternoon
+        a, r = math.tau * i / 24 - math.pi / 2, 46 + 11 * (1 + math.cos(math.tau * (i - 15) / 24))
+        out += wire([(46 * math.cos(a), -8 + 46 * math.sin(a)), ((r + 4) * math.cos(a), -8 + (r + 4) * math.sin(a))], AMBER if 11 <= i <= 19 else CYAN, 3.5)
+    blocks = ((-78, 24, 34), (-50, 28, 56), (-18, 20, 30), (6, 26, 48), (36, 22, 66), (62, 18, 38))
+    out += "".join(rect(x, 80 - tall, wide, tall, DEEP, 0, CYAN, 2.5) for x, wide, tall in blocks) + wire([(-86, 80), (86, 80)])
+    return out + "".join(wire([(x + 7, 91 - tall + 11 * k), (x + wide - 7, 91 - tall + 11 * k)], CYAN, 2) for x, wide, tall in blocks for k in range(int(tall // 15)))
+
+
+def districts() -> str:
+    """38 lights, one for each district of Tamil Nadu."""
+    out = circle(0, 0, 84, "none", LINE, 2) + circle(0, 0, 56, "none", LINE, 2) + circle(0, 0, 28, "none", LINE, 2)
+    for i in range(38):
+        r, a = 12.6 * math.sqrt(i + 0.5), i * math.radians(137.508)
+        out += circle(r * math.cos(a), r * math.sin(a), 6.5, AMBER if i % 9 == 4 else CYAN)
+    return out
 
 
 def pulse() -> str:
-    cross = [(-27, -78), (27, -78), (27, -27), (78, -27), (78, 27), (27, 27), (27, 78), (-27, 78), (-27, 27), (-78, 27), (-78, -27), (-27, -27)]
-    return shape(cross, IRON, EDGE, 3) + wire([(-68, 0), (-34, 0), (-20, -22), (-2, 44), (16, -50), (30, 0), (68, 0)], RED, 6)
+    cross = [(-26, -78), (26, -78), (26, -26), (78, -26), (78, 26), (26, 26), (26, 78), (-26, 78), (-26, 26), (-78, 26), (-78, -26), (-26, -26)]
+    return shape(cross, PANEL) + wire([(-66, 0), (-34, 0), (-20, -22), (-2, 44), (16, -50), (30, 0), (66, 0)], AMBER, 5.5)
 
 
 def zero() -> str:
     """The zero of CAREER//ZERO, with its five districts on the way round."""
-    ring = f'<ellipse rx="54" ry="74" fill="none" stroke="{EDGE}" stroke-width="28"/><ellipse rx="54" ry="74" fill="none" stroke="{IRON}" stroke-width="23"/>'
-    stops = "".join(circle(54 * math.sin(math.tau * i / 5), -74 * math.cos(math.tau * i / 5), 6.5, SILVER) for i in range(5))
-    return ring + stops + "".join(wire([(-29 + k, 34), (7 + k, -34)], RED, 10, "butt") for k in (0, 22))
+    ring = f'<ellipse rx="62" ry="82" fill="{PANEL}" stroke="{CYAN}" stroke-width="3"/><ellipse rx="42" ry="62" fill="{DEEP}" stroke="{CYAN}" stroke-width="3"/>'
+    stops = "".join(circle(52 * math.sin(math.tau * i / 5), -72 * math.cos(math.tau * i / 5), 6, PALE) for i in range(5))
+    return ring + stops + "".join(wire([(-26 + k, 28), (4 + k, -28)], AMBER, 8) for k in (0, 22))
 
 
 def board() -> str:
-    out = rect(-80, -80, 160, 160, VOID, 4, f' stroke="{EDGE}" stroke-width="2"')
+    out = ""
     for i, number in enumerate("12345678"):
         a, b, hot = -75 + i % 3 * 51, -75 + i // 3 * 51, number == "8"  # the 8 has just moved
-        out += rect(a, b, 48, 48, RED if hot else STEEL, 3, "" if hot else f' stroke="{EDGE}" stroke-width="1.5"') + text(number, a + 24, b + 35, 32, VOID if hot else SILVER)
-    return out
-
-
-def core() -> str:
-    """The machine's core: 38 lights, one for each district of Tamil Nadu."""
-    out = circle(0, 0, 92, RED, more=' filter="url(#glow)" opacity=".55"') + circle(0, 0, 88, UNLIT, RED, 3)
-    for i in range(38):
-        r, a = 12.6 * math.sqrt(i + 0.5), i * math.radians(137.508)
-        out += circle(r * math.cos(a), r * math.sin(a), 7.6, "#FFE3DC" if i < 5 else "#FF8A75" if i < 16 else RED)
-    return out
+        out += rect(a, b, 47, 47, AMBER if hot else PANEL, 3, "none" if hot else CYAN, 0 if hot else 2.5) + text(number, a + 23.5, b + 34, 32, DEEP if hot else PALE)
+    return out + corners(27, 27, 47, 47, 10, LINE, 2.5)
 
 
 # ---------------------------------------------------------------- the tiles
-def tile(name: str, label: str, art: str, wires, cut, hot=False, empty=False) -> None:
-    """One plate. ``wires`` are the sides (n, e, s, w) where the power line goes on into the next plate."""
-    size, x, y = 300, 150, 126
-    ends = {"n": (x, 0), "e": (size, y), "s": (x, size), "w": (0, y)}
-    body = shape(cut_box(1.5, 1.5, size - 3, size - 3, cut), "url(#plate)", EDGE, 3)
-    for side in wires:
-        a, b = ends[side]
-        body += wire([(a, b), (x, y)], VOID, 20, "butt") + wire([(a, b), (x, y)], RED, 5, "butt")
-    if "s" in wires:  # the name sits on its own plate, over the line
-        body += shape(cut_box(24, 240, 252, 42, (8, 8, 8, 8)), IRON, EDGE, 2)
-    body += circle(x, y + 2, 108, "#6A707A") + circle(x, y, 108, VOID) + circle(x, y, 101, "#141519", UNLIT if not hot else RED, 2)
-    if empty:
-        body += "".join(circle(x, y, r, "none", STEEL, 2) for r in (78, 52, 26)) + text("All my", x, y - 2, 30, SILVER) + text("repositories", x, y + 30, 30, SILVER)
+SIZE, PITCH = 300, 310  # a tile, and a tile with the gap that GitHub leaves
+
+
+def tile(name: str, label: str, spot: tuple[int, int], art: str = "") -> None:
+    """``spot`` is the place in the 3 by 3 dial, counted from the middle."""
+    x, y = SIZE / 2, 128
+    cx, cy = SIZE / 2 - spot[0] * PITCH, SIZE / 2 - spot[1] * PITCH  # the middle of the dial, seen from this tile
+    rings = circle(cx, cy, 196, "none", LINE, 2) + ticks(cx, cy, 206, 7, 180, LINE, 2)
+    rings += circle(cx, cy, 330, "none", LINE, 2) + "".join(arc(cx, cy, 344, 45 * i + 6, 45 * i + 39, LINE, 7) for i in range(8)) + circle(cx, cy, 448, "none", LINE, 2)
+    body, style = rect(0, 0, SIZE, SIZE, DEEP) + rings, ""
+    if art:
+        body += circle(x, y, 104, DEEP, LINE, 2) + f'<g transform="translate({x} {y})">{art}</g>'
+        body += rect(20, 244, 260, 56 if spot[1] == 1 else 40, DEEP) + text(label, x, 272, 29, PALE)
+        body += corners(10, 10, SIZE - 20, SIZE - 20, 22)
     else:
-        body += f'<g transform="translate({x} {y})">{art}</g>' + text(label, x, 271, 27, SILVER if not hot else "#FF8A75")
-    corners = [(20, 20), (280, 20), (280, 280), (20, 280)]
-    body += "".join(bolt(a, b, 5) for (a, b), c in zip(corners, cut) if c < 20 and not ("s" in wires and b > 200))
-    picture(HERE / "assets" / f"{name}.svg", size, size, label, body)
+        dial, style = assistant(150, 126, 100)
+        body += circle(150, 126, 116, DEEP) + dial + rect(10, 240, 280, 46, DEEP) + text(label, x, 272, 29, CYAN)
+    clip = f'<clipPath id="t"><rect width="{SIZE}" height="{SIZE}" rx="8"/></clipPath>'
+    picture(HERE / "assets" / f"{name}.svg", SIZE, SIZE, label, f'<g clip-path="url(#t)">{body}</g>', style, clip)
 
 
 def tiles() -> None:
-    big, no = 44, 6
-    tile("echogesture", "EchoGesture", hand(), "e", (big, no, no, no))
-    tile("wafersense", "WaferSense AI", chip(), "ews", (no, no, no, no))
-    tile("kdbank", "KDBank", vault(), "w", (no, big, no, no))
-    tile("climatepred", "ClimatePred AI", heat(), "e", (no, no, no, no))
-    tile("airguard", "AirGuard TN", core(), "nesw", (no, no, no, no), hot=True)
-    tile("smarthealth", "SmartHealth AI", pulse(), "w", (no, no, no, no))
-    tile("careerzero", "CAREER//ZERO", zero(), "e", (no, no, no, big))
-    tile("puzzle", "8 Puzzle Solver", f'<g transform="scale(.86)">{board()}</g>', "new", (no, no, no, no))
-    tile("more", "All my repositories", "", "w", (no, no, big, no), empty=True)
+    tile("echogesture", "EchoGesture", (-1, -1), hand())
+    tile("wafersense", "WaferSense AI", (0, -1), chip())
+    tile("kdbank", "KDBank", (1, -1), coin())
+    tile("climatepred", "ClimatePred AI", (-1, 0), heat())
+    tile("all", "All my repositories", (0, 0))
+    tile("airguard", "AirGuard TN", (1, 0), districts())
+    tile("smarthealth", "SmartHealth AI", (-1, 1), pulse())
+    tile("careerzero", "CAREER//ZERO", (0, 1), zero())
+    tile("puzzle", "8 Puzzle Solver", (1, 1), board())
 
 
-# ---------------------------------------------------------------- the activity gauge
+# ---------------------------------------------------------------- the activity signal
 def contributions(token: str) -> tuple[int, list]:
     """The total of the last year, and (first day, contributions) for each week."""
     query = "query($user:String!){user(login:$user){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"
@@ -251,26 +262,21 @@ def contributions(token: str) -> tuple[int, list]:
 
 
 def activity(total: int, weeks: list, path: Path) -> None:
-    w, h, left, right, base, top = 960, 270, 46, 914, 212, 96
+    """Each week is one line, longer both ways when there was more work, like a voice on a screen."""
+    w, h, left, right, middle, reach = 960, 270, 34, 926, 146, 72
     step, most = (right - left) / len(weeks), max(max(n for _, n in weeks), 1)
-    body = shape(cut_box(3, 3, w - 6, h - 6, (22, 46, 22, 46)), "url(#plate)", EDGE, 3) + "".join(bolt(x, y) for x, y in ((24, 24), (936, 246)))
-    body += text(f"{total} contributions in the last year", left, 54, 30, SILVER, "start")
-    body += shape(cut_box(left - 14, 74, right - left + 28, 170, (10, 10, 10, 10)), VOID, EDGE, 2)
-    peak = max(range(len(weeks)), key=lambda i: weeks[i][1])
-    month = None
+    body = rect(1, 1, w - 2, h - 2, DEEP, 10, LINE, 2) + text(f"{total} contributions in the last year", left, 48, 30, PALE, "start")
+    body += wire([(left, middle), (right, middle)], LINE, 2)
+    peak, month = max(range(len(weeks)), key=lambda i: weeks[i][1]), None
     for i, (day, n) in enumerate(weeks):
-        x = left + i * step
-        body += rect(x + 2, base - 3, step - 4, 3, STEEL)
-        if n:
-            tall = max(n / most * (base - top - 20), 4)
-            body += rect(x + 2, base - tall, step - 4, tall, "url(#hot)" if tall > 20 else RED, 2)
+        x, size = left + (i + 0.5) * step, max(n / most * reach, 4 if n else 1.5)
+        body += wire([(x, middle - size), (x, middle + size)], AMBER if i == peak and n else CYAN if n else LINE, 6)
         if day.month != month and day.day <= 7 and i < len(weeks) - 1:
-            body += text(f"{day:%b}", x + 2, base + 21, 15, "#A3A9B2", "start")
+            body += text(f"{day:%b}", left + i * step, 246, 17, "#8FB6C6", "start")
         month = day.month
-    x = left + (peak + 0.5) * step
     label = f"{weeks[peak][1]} in the best week"
-    body += text(label, min(x + step / 2, right), base - (base - top - 20) - 9, 16, SILVER, "end" if x > w / 2 else "start")
-    picture(path, w, h, f"{total} contributions in the last year, one bar for each week. {label}.", body)
+    body += text(label, right, 48, 19, AMBER, "end")
+    picture(path, w, h, f"{total} contributions in the last year, one line for each week. {label}.", body)
 
 
 if __name__ == "__main__":

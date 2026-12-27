@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Balasudhan R, cut out of a steel plate and lit from behind in red">
+<img src="assets/banner.svg" width="100%" alt="Balasudhan R. Messy signals in, useful software out.">
 
 # Vanakkam, I'm Balasudhan
 
@@ -13,11 +13,11 @@ I take a messy signal, like a camera image, a sensor reading or someone describi
 <a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><img src="assets/wafersense.svg" width="32%" alt="WaferSense AI"></a>
 <a href="https://github.com/BALASUDHAN1807/onlinebanking"><img src="assets/kdbank.svg" width="32%" alt="KDBank"></a>
 <a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><img src="assets/climatepred.svg" width="32%" alt="ClimatePred AI"></a>
+<a href="https://github.com/BALASUDHAN1807?tab=repositories"><img src="assets/all.svg" width="32%" alt="All my repositories"></a>
 <a href="https://github.com/BALASUDHAN1807/airguard"><img src="assets/airguard.svg" width="32%" alt="AirGuard TN"></a>
 <a href="https://github.com/BALASUDHAN1807/smart_health_ai"><img src="assets/smarthealth.svg" width="32%" alt="SmartHealth AI"></a>
 <a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><img src="assets/careerzero.svg" width="32%" alt="CAREER//ZERO"></a>
 <a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><img src="assets/puzzle.svg" width="32%" alt="8 Puzzle Solver"></a>
-<a href="https://github.com/BALASUDHAN1807?tab=repositories"><img src="assets/more.svg" width="32%" alt="All my repositories"></a>
 </p>
 
 - [**EchoGesture**](https://github.com/BALASUDHAN1807/echogesture): recognises 100 sign-language words from video, without sending the video anywhere. 84% correct on 258 real test clips, with a 1.7 MB model. Made for the Samsung PRISM XR Hackathon.
@@ -50,6 +50,6 @@ I'm also working through [data structures and algorithms](https://github.com/BAL
 <summary>How this page is made</summary>
 <br>
 
-[`build.py`](build.py) draws every picture here in Python. The page is one machine: my name is cut through a steel plate, and the tiles are wired to a core made of 38 lights, one for each district that AirGuard TN covers. A [GitHub Action](.github/workflows/activity.yml) redraws the activity gauge once a day. The letters are [Saira Stencil](https://github.com/Omnibus-Type/Saira).
+[`build.py`](build.py) draws every picture here in Python. The page is an assistant's display: a messy signal settles down and becomes my name, and the tiles are cut from one big dial with the projects going round the assistant. A [GitHub Action](.github/workflows/activity.yml) redraws the activity signal once a day. The letters are [Chakra Petch](https://github.com/m4rc1e/Chakra-Petch).
 
 </details>
