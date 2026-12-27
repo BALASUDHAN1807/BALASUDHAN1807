@@ -1,0 +1,37 @@
+name: Activity gauge
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 1:47 in the night in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.py, .github/workflows/activity.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools brotli
+      - run: python build.py activity "$RUNNER_TEMP/activity.svg"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The picture goes on its own branch, in one commit that is replaced every day.
+      # So it adds nothing to the history of main or to my contributions.
+      - name: Publish on the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan output
+          git rm -rfq .
+          cp "$RUNNER_TEMP/activity.svg" activity.svg
+          git add activity.svg
+          git commit -qm "Activity gauge"
+          git push -f origin output

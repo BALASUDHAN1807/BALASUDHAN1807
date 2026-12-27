@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Balasudhan R, spelled by a sliding puzzle that solves itself">
+<img src="assets/banner.svg" width="100%" alt="Balasudhan R, cut out of a steel plate and lit from behind in red">
 
 # Vanakkam, I'm Balasudhan
 
@@ -17,7 +17,7 @@ I take a messy signal, like a camera image, a sensor reading or someone describi
 <a href="https://github.com/BALASUDHAN1807/smart_health_ai"><img src="assets/smarthealth.svg" width="32%" alt="SmartHealth AI"></a>
 <a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><img src="assets/careerzero.svg" width="32%" alt="CAREER//ZERO"></a>
 <a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><img src="assets/puzzle.svg" width="32%" alt="8 Puzzle Solver"></a>
-<a href="https://github.com/BALASUDHAN1807?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more-dark.svg"><img src="assets/more-light.svg" width="32%" alt="All my repositories"></picture></a>
+<a href="https://github.com/BALASUDHAN1807?tab=repositories"><img src="assets/more.svg" width="32%" alt="All my repositories"></a>
 </p>
 
 - [**EchoGesture**](https://github.com/BALASUDHAN1807/echogesture): recognises 100 sign-language words from video, without sending the video anywhere. 84% correct on 258 real test clips, with a 1.7 MB model. Made for the Samsung PRISM XR Hackathon.
@@ -42,10 +42,14 @@ The demos run on free hosting, so the first visit can take up to a minute.
 
 I'm also working through [data structures and algorithms](https://github.com/BALASUDHAN1807/DSA-problems) on LeetCode.
 
+## My activity
+
+<img src="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity.svg" width="100%" alt="My GitHub contributions in the last year, one bar for each week">
+
 <details>
-<summary>How the banner works</summary>
+<summary>How this page is made</summary>
 <br>
 
-It is a real sliding puzzle. [`build.py`](build.py) shuffles the tiles, finds the shortest way back with A* search (20 moves), and draws those moves as one picture. The patterns follow the handmade Athangudi floor tiles of Tamil Nadu, so the flowers are whole only when the puzzle is solved. The letters are [Anek Tamil](https://github.com/EkType/Anek).
+[`build.py`](build.py) draws every picture here in Python. The page is one machine: my name is cut through a steel plate, and the tiles are wired to a core made of 38 lights, one for each district that AirGuard TN covers. A [GitHub Action](.github/workflows/activity.yml) redraws the activity gauge once a day. The letters are [Saira Stencil](https://github.com/Omnibus-Type/Saira).
 
 </details>
