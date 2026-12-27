@@ -4,7 +4,7 @@
 
 I'm a computer science student who builds applied machine learning and the web apps around it. My projects start with a messy signal, like a camera image, a sensor reading or someone describing a symptom, and end as something a person can open and use.
 
-A project that nobody can open is a draft, so seven of the eight below have a live demo.
+A project that nobody can open is a draft, so all eight below have a live demo.
 
 <table>
 <tr><td><b>Looking for</b></td><td>An internship in AI and machine learning</td></tr>
@@ -29,9 +29,10 @@ A project that nobody can open is a draft, so seven of the eight below have a li
 
 ### Machine learning
 
-**[EchoGesture](https://github.com/BALASUDHAN1807/echogesture)** reads sign language on the device itself. It turns each video frame into hand and body points, throws the frame away, and predicts the word from the points alone, so no video is stored or sent.
+**[EchoGesture](https://github.com/BALASUDHAN1807/echogesture)** is a web app for practising 100 American Sign Language words. You sign to the camera and it tells you which word it saw. It turns each video frame into hand and body points, throws the frame away, and predicts the word from the points alone, so no video is stored or sent.
 - **Result:** 84.1% correct on 258 real test videos covering 100 words, with a 1.7 MB model
-- **Built with:** PyTorch, MediaPipe, ONNX. Made for the Samsung PRISM XR Hackathon 2026
+- **Built with:** PyTorch, MediaPipe, ONNX, JavaScript. Made for the Samsung PRISM XR Hackathon 2026
+- **Try it:** [open the app](https://echogesture.vercel.app)
 
 **[WaferSense AI](https://github.com/BALASUDHAN1807/WaferSense-AI)** inspects chip packages from a camera image. It finds each chip, measures the defects in millimetres and decides whether the part should pass, be reworked or be scrapped.
 - **Result:** 95.1% correct decisions on 307 computer-generated test parts, and 0.948 AUROC for spotting faulty parts in real photos
