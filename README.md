@@ -1,64 +1,51 @@
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/hero?username=balasudhan1807&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F201342384%3Fu%3D6d737d5754d256df9b7e290f034cbcb91fcfb022%26v%3D4" alt="balasudhan1807 hero visual" />
-</p>
+<img src="assets/banner.svg" width="100%" alt="Balasudhan R, spelled by a sliding puzzle that solves itself">
 
-<p align="center"><b>BALASUDHAN R</b> · Frontend or full-stack engineer<br/><sub>CSE Student | AI &amp; ML Enthusiast | Cybersecurity Learner | Full-Stack Developer | Building real-world projects with AI, security &amp; web technologies.</sub></p>
+# Vanakkam, I'm Balasudhan
 
-<p align="center"><a href="https://github.com/balasudhan1807">GitHub</a> · <a href="https://balasudhan-portfolio.vercel.app">Website</a></p>
+I take a messy signal, like a camera image, a sensor reading or someone describing a symptom, and turn it into software a person can open and use. I study computer science at SRM Institute of Science and Technology in Kattankulathur, Tamil Nadu, and graduate in 2028.
 
-<details open>
-<summary><b>📌 Top projects</b></summary>
-<br/>
+**I'm looking for an internship in AI and machine learning.** [Email me](mailto:rbalasudhan1807@gmail.com), find me on [LinkedIn](https://www.linkedin.com/in/rbalasudhan/), or see my [portfolio](https://balasudhan-portfolio.vercel.app).
+
+## Things I've built
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/projects?username=balasudhan1807&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F201342384%3Fu%3D6d737d5754d256df9b7e290f034cbcb91fcfb022%26v%3D4" alt="balasudhan1807 projects visual" />
+<a href="https://github.com/BALASUDHAN1807/echogesture"><img src="assets/echogesture.svg" width="32%" alt="EchoGesture"></a>
+<a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><img src="assets/wafersense.svg" width="32%" alt="WaferSense AI"></a>
+<a href="https://github.com/BALASUDHAN1807/onlinebanking"><img src="assets/kdbank.svg" width="32%" alt="KDBank"></a>
+<a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><img src="assets/climatepred.svg" width="32%" alt="ClimatePred AI"></a>
+<a href="https://github.com/BALASUDHAN1807/airguard"><img src="assets/airguard.svg" width="32%" alt="AirGuard TN"></a>
+<a href="https://github.com/BALASUDHAN1807/smart_health_ai"><img src="assets/smarthealth.svg" width="32%" alt="SmartHealth AI"></a>
+<a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><img src="assets/careerzero.svg" width="32%" alt="CAREER//ZERO"></a>
+<a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><img src="assets/puzzle.svg" width="32%" alt="8 Puzzle Solver"></a>
+<a href="https://github.com/BALASUDHAN1807?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/more-dark.svg"><img src="assets/more-light.svg" width="32%" alt="All my repositories"></picture></a>
 </p>
 
-- [onlinebanking](https://github.com/BALASUDHAN1807/onlinebanking): KDBank, a secure banking web app in Java · [live demo](https://kdbank-demo.vercel.app)
-- [WaferSense-AI](https://github.com/BALASUDHAN1807/WaferSense-AI): finds defects in semiconductor devices with computer vision · [live demo](https://semiconductor-qc.vercel.app)
-- [CAREER-ZERO](https://github.com/BALASUDHAN1807/CAREER-ZERO): a placement-prep game in pure Python · [play](https://balasudhan1807.github.io/CAREER-ZERO/)
-- [airguard](https://github.com/BALASUDHAN1807/airguard): live air quality for all 38 districts of Tamil Nadu · [live demo](https://airguard-sy6i.onrender.com)
-- [smart_health_ai](https://github.com/BALASUDHAN1807/smart_health_ai): AI symptom checker · [live demo](https://smart-health-ai-t1l2.onrender.com)
-- [8-puzzle-game](https://github.com/BALASUDHAN1807/8-puzzle-game): A*, BFS and greedy search, animated · [live demo](https://8-puzzle-game-nu.vercel.app)
+- [**EchoGesture**](https://github.com/BALASUDHAN1807/echogesture): recognises 100 sign-language words from video, without sending the video anywhere. 84% correct on 258 real test clips, with a 1.7 MB model. Made for the Samsung PRISM XR Hackathon.
+- [**WaferSense AI**](https://github.com/BALASUDHAN1807/WaferSense-AI): finds and measures defects on chip packages, then decides pass, rework or scrap. 95% correct decisions on 307 computer-generated test devices. [Open the demo](https://semiconductor-qc.vercel.app).
+- [**KDBank**](https://github.com/BALASUDHAN1807/onlinebanking): an online bank with one-time login codes, transfers with a daily limit, and statements. No real money. [Open the demo](https://kdbank-demo.vercel.app).
+- [**ClimatePred AI**](https://github.com/BALASUDHAN1807/CLIMATEPRED-X): predicts city heat from NASA data to within about 1 °C on average, and explains each prediction. Built by a team of five. [Open the demo](https://climatepred-ai.onrender.com).
+- [**AirGuard TN**](https://github.com/BALASUDHAN1807/airguard): live air quality and a 24-hour forecast for all 38 districts of Tamil Nadu, with alerts in English and Tamil. [Open the demo](https://airguard-sy6i.onrender.com).
+- [**SmartHealth AI**](https://github.com/BALASUDHAN1807/smart_health_ai): turns symptoms into a clear report: how urgent it looks, what it could be and what to do next. Information only, not a diagnosis. [Open the demo](https://smart-health-ai-t1l2.onrender.com).
+- [**CAREER//ZERO**](https://github.com/BALASUDHAN1807/CAREER-ZERO): a placement-prep game that learns which skills you are weak in and brings them back. [Play it](https://balasudhan1807.github.io/CAREER-ZERO/).
+- [**8 Puzzle Solver**](https://github.com/BALASUDHAN1807/8-puzzle-game): solves the sliding puzzle with A*, BFS or greedy search and shows every move. [Play it](https://8-puzzle-game-nu.vercel.app).
 
-</details>
+The demos run on free hosting, so the first visit can take up to a minute.
+
+## What I work with
+
+<table>
+<tr><td><b>Machine learning</b></td><td>PyTorch, YOLO11, U-Net, MediaPipe, scikit-learn, XGBoost, SHAP</td></tr>
+<tr><td><b>Back end</b></td><td>Python with Flask and FastAPI, Java with Servlets and JSP</td></tr>
+<tr><td><b>Data</b></td><td>MySQL, PostgreSQL, SQLite, MongoDB, pandas</td></tr>
+<tr><td><b>Also</b></td><td>C, C++, JavaScript, Docker, Linux, Git</td></tr>
+</table>
+
+I'm also working through [data structures and algorithms](https://github.com/BALASUDHAN1807/DSA-problems) on LeetCode.
 
 <details>
-<summary><b>🧰 Stack</b></summary>
-<br/>
+<summary>How the banner works</summary>
+<br>
 
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=balasudhan1807&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F201342384%3Fu%3D6d737d5754d256df9b7e290f034cbcb91fcfb022%26v%3D4" alt="balasudhan1807 stack visual" />
-</p>
-
-</details>
-
-<details>
-<summary><b>📊 By the numbers</b></summary>
-<br/>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=balasudhan1807&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F201342384%3Fu%3D6d737d5754d256df9b7e290f034cbcb91fcfb022%26v%3D4" alt="balasudhan1807 stats visual" />
-</p>
-
-</details>
-
-<details>
-<summary><b>🟩 Activity</b></summary>
-<br/>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/heatmap?username=balasudhan1807&theme=neon" alt="balasudhan1807 contribution activity" />
-</p>
-
-</details>
-
-<details>
-<summary><b>👋 Say hello</b></summary>
-<br/>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/social?username=balasudhan1807&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F201342384%3Fu%3D6d737d5754d256df9b7e290f034cbcb91fcfb022%26v%3D4" alt="balasudhan1807 social visual" />
-</p>
+It is a real sliding puzzle. [`build.py`](build.py) shuffles the tiles, finds the shortest way back with A* search (20 moves), and draws those moves as one picture. The patterns follow the handmade Athangudi floor tiles of Tamil Nadu, so the flowers are whole only when the puzzle is solved. The letters are [Anek Tamil](https://github.com/EkType/Anek).
 
 </details>
