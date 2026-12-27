@@ -10,7 +10,7 @@ A project that nobody can open is a draft, so seven of the eight below have a li
 <tr><td><b>Looking for</b></td><td>An internship in AI and machine learning</td></tr>
 <tr><td><b>Studying</b></td><td>B.Tech in Computer Science and Engineering, SRM Institute of Science and Technology, 2024 to 2028</td></tr>
 <tr><td><b>Based in</b></td><td>Kattankulathur, Tamil Nadu, India</td></tr>
-<tr><td><b>Reach me</b></td><td><a href="mailto:rbalasudhan1807@gmail.com">rbalasudhan1807@gmail.com</a>, <a href="https://www.linkedin.com/in/rbalasudhan/">LinkedIn</a> or my <a href="https://balasudhan-portfolio.vercel.app">portfolio</a></td></tr>
+<tr><td><b>Reach me</b></td><td><a href="mailto:rbalasudhan1807@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/rbalasudhan/">LinkedIn</a> or my <a href="https://balasudhan-portfolio.vercel.app">portfolio</a></td></tr>
 </table>
 
 ## Projects
@@ -69,14 +69,12 @@ The demos run on free hosting, so the first visit can take up to a minute.
 
 ## Skills, and where I used them
 
-<table>
-<tr><td><b>Computer vision</b></td><td>YOLO11, U-Net, MediaPipe, OpenCV</td><td>WaferSense AI, EchoGesture</td></tr>
-<tr><td><b>Machine learning</b></td><td>PyTorch, scikit-learn, XGBoost, SHAP, pandas</td><td>EchoGesture, WaferSense AI, ClimatePred AI</td></tr>
-<tr><td><b>Python back ends</b></td><td>Flask, FastAPI</td><td>AirGuard TN, SmartHealth AI, WaferSense AI</td></tr>
-<tr><td><b>Java</b></td><td>Servlets, JSP, JUnit, Maven</td><td>KDBank</td></tr>
-<tr><td><b>Databases</b></td><td>MySQL, PostgreSQL, SQLite</td><td>KDBank, WaferSense AI, CAREER//ZERO</td></tr>
-<tr><td><b>Shipping</b></td><td>Docker, GitHub Actions, Vercel, Render</td><td>KDBank, WaferSense AI, AirGuard TN</td></tr>
-</table>
+- **Computer vision:** YOLO11, U-Net, MediaPipe, OpenCV. Used in WaferSense AI and EchoGesture.
+- **Machine learning:** PyTorch, scikit-learn, XGBoost, SHAP, pandas. Used in EchoGesture, WaferSense AI and ClimatePred AI.
+- **Python back ends:** Flask, FastAPI. Used in AirGuard TN, SmartHealth AI and WaferSense AI.
+- **Java:** Servlets, JSP, JUnit, Maven. Used in KDBank.
+- **Databases:** MySQL, PostgreSQL, SQLite. Used in KDBank, WaferSense AI and CAREER//ZERO.
+- **Shipping:** Docker, GitHub Actions, Vercel, Render. Used in KDBank, WaferSense AI and AirGuard TN.
 
 I also know C, C++, JavaScript, MongoDB and Linux, and I practise [data structures and algorithms](https://github.com/BALASUDHAN1807/DSA-problems) in Java on LeetCode.
 
