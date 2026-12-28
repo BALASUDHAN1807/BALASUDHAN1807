@@ -1,4 +1,4 @@
-name: Activity chart
+name: Live numbers
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.py, scenes.py, .github/workflows/activity.yml]
+    paths: [build.py, "src/**", .github/workflows/activity.yml]
 
 permissions:
   contents: write
@@ -20,10 +20,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install fonttools brotli
-      - run: python build.py activity "$RUNNER_TEMP/activity"
+      - run: python build.py live "$RUNNER_TEMP/live"
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      # The picture goes on its own branch, in one commit that is replaced every day.
+      # The pictures go on their own branch, in one commit that is replaced every day.
       # So it adds nothing to the history of main or to my contributions.
       - name: Publish on the output branch
         run: |
@@ -31,7 +31,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan output
           git rm -rfq .
-          cp "$RUNNER_TEMP"/activity/*.svg .
-          git add activity.svg
-          git commit -qm "Activity chart"
+          cp "$RUNNER_TEMP"/live/*.svg .
+          git add -- *.svg
+          git commit -qm "Live numbers"
           git push -f origin output
