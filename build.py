@@ -23,10 +23,10 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).parent
 USER = "BALASUDHAN1807"
 DATA = json.loads((HERE / "data.json").read_text())
-# page: GitHub's own background. One accent, used only where something stands out.
+# Midnight black and cobalt blue. page is GitHub's own background, main is cobalt, mark is for what stands out.
 MODES = {
-    "": SimpleNamespace(page="#FFFFFF", ink="#1B1D21", main="#4A4F57", grey="#5C626B", line="#C9CDD3", soft="#E4E6EA", mark="#A31621"),
-    "-dark": SimpleNamespace(page="#0D1117", ink="#F2F4F7", main="#B4BBC5", grey="#9AA2AE", line="#3A414B", soft="#232932", mark="#E0525C"),
+    "": SimpleNamespace(page="#FFFFFF", ink="#0A0E17", main="#0047AB", grey="#555D6A", tone="#39414D", line="#C6CCD6", soft="#DFE5EF", mark="#0A0E17"),
+    "-dark": SimpleNamespace(page="#0D1117", ink="#F4F6FA", main="#1F5EE8", grey="#9BA4B3", tone="#BCC4D0", line="#333C4B", soft="#1B2740", mark="#F4F6FA"),
 }
 
 
@@ -102,8 +102,8 @@ def surface(c, x0: float, y0: float, size: float) -> str:
         out += f'<polygon points="{first}" fill="{c.page}">{motion}</polygon>'
         first, motion = moves(ridge)
         out += f'<polyline points="{first}" fill="none" stroke="url(#heat)" stroke-width="1.5" stroke-linejoin="round" opacity="{0.45 + 0.55 * n / (len(weeks) - 1):.2f}">{motion}</polyline>'
-    return (f'<linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c.mark}"/><stop offset=".3" stop-color="{c.mark}"/>'
-            f'<stop offset=".62" stop-color="{c.main}"/><stop offset="1" stop-color="{c.main}"/></linearGradient>') + out
+    return (f'<linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c.main}"/><stop offset=".3" stop-color="{c.main}"/>'
+            f'<stop offset=".68" stop-color="{c.grey}"/><stop offset="1" stop-color="{c.grey}"/></linearGradient>') + out
 
 
 def banner(c, mode: str) -> None:
@@ -111,7 +111,7 @@ def banner(c, mode: str) -> None:
     body = surface(c, 634, 168, 203)
     body += text("Balasudhan R", -3, 92, 56, c.ink, font=BOLD)
     body += text("Computer science student working in", 0, 134, 21, c.grey) + text("AI and machine learning", 0, 162, 21, c.grey)
-    body += rect(0, 196, 36, 2.5, c.mark) + text("SRM Institute of Science and Technology, 2028", 0, 234, 17, c.grey)
+    body += rect(0, 196, 36, 3, c.main) + text("SRM Institute of Science and Technology, 2028", 0, 234, 17, c.grey)
     body += text("Open to internships", 0, 260, 17, c.ink, font=BOLD)
     body += text("Weekly heat in Chennai, one line a year, 2015 to 2025", 880, 292, 14, c.grey, "end")
     picture(HERE / "assets" / f"banner{mode}.svg", w, h, "Balasudhan R. Computer science student working in AI and machine learning. SRM Institute of Science and Technology, 2028. Open to internships.", body)
@@ -198,12 +198,12 @@ def projects(c, mode: str) -> None:
     w, h, side = 740, 148, 140
     for file, (name, about, tools, result, meaning, draw) in PROJECTS.items():
         body = text(name, 0, 34, 27, c.ink, font=BOLD)
-        body += "".join(text(line, 0, 63 + i * 23, 17.5, c.grey) for i, line in enumerate(about)) + text(tools, 0, 118, 15.5, c.main)
+        body += "".join(text(line, 0, 63 + i * 23, 17.5, c.grey) for i, line in enumerate(about)) + text(tools, 0, 118, 15.5, c.tone)
         body += f'<g transform="translate(436 32)">{draw(c)}</g>'
         body += text(result, 590, 46, 32, c.ink) + "".join(text(line, 590, 74 + i * 20, 15.5, c.grey) for i, line in enumerate(meaning))
         body = f'<g transform="translate(0 7)">{body}</g>' + rect(0, h - 1, w, 1, c.line)
         picture(HERE / "assets" / f"{file}{mode}.svg", w, h, f"{name}. {' '.join(about)} Result: {result} {' '.join(meaning)}. Built with {tools}.", body)
-    button = rect(0, h - 1, side, 1, c.line) + rect(18.75, 39.75, 120.5, 38.5, "none", c.main, 1.2) + text("Live demo", 79, 65, 16.5, c.ink, "middle", BOLD)
+    button = rect(0, h - 1, side, 1, c.line) + rect(18, 39, 122, 40, c.main) + text("Live demo", 79, 65, 16.5, "#FFFFFF", "middle", BOLD)
     picture(HERE / "assets" / f"demo{mode}.svg", side, h, "Live demo", button)
 
 
@@ -223,13 +223,13 @@ def skills(c, mode: str) -> None:
     body = text("Skill", 0, 20, 15, c.grey) + text("Tools", 230, 20, 15, c.grey) + text("Used in", 600, 20, 15, c.grey)
     for i, (skill, tools, used) in enumerate(SKILLS):
         y = 34 + i * row
-        body += rect(0, y, w, 1, c.line) + text(skill, 0, y + 30, 18, c.ink, font=BOLD) + text(tools, 230, y + 30, 18, c.main) + text(used, 600, y + 30, 18, c.grey)
+        body += rect(0, y, w, 1, c.line) + text(skill, 0, y + 30, 18, c.ink, font=BOLD) + text(tools, 230, y + 30, 18, c.tone) + text(used, 600, y + 30, 18, c.grey)
     picture(HERE / "assets" / f"skills{mode}.svg", w, 34 + len(SKILLS) * row, " ".join(f"{s}: {t}, used in {u}." for s, t, u in SKILLS), body)
 
 
 def contact(c, mode: str) -> None:
     for name in ("Email", "LinkedIn", "Portfolio"):
-        picture(HERE / "assets" / f"{name.lower()}{mode}.svg", 280, 52, name, rect(0.75, 0.75, 278.5, 50.5, "none", c.main, 1.2) + text(name, 140, 32, 18, c.ink, "middle", BOLD))
+        picture(HERE / "assets" / f"{name.lower()}{mode}.svg", 280, 52, name, rect(0, 0, 280, 52, c.main) + text(name, 140, 32, 18, "#FFFFFF", "middle", BOLD))
 
 
 # ---------------------------------------------------------------- the activity chart
