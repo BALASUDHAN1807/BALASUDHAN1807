@@ -134,16 +134,15 @@ ORBIT = ("python", "pytorch", "opencv", "fastapi", "react", "docker", "postgresq
 def portrait(cx, cy, r, weeks) -> tuple[str, str]:
     """My photo inside a ring with one mark for each week of the last year. Longer marks mean more work."""
     top = max(max(weeks), 1)
-    body = f'<defs><radialGradient id="glow"><stop offset="0" stop-color="{RED}" stop-opacity=".42"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient><linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6E"/><stop offset="1" stop-color="#A3122B"/></linearGradient><clipPath id="cut"><path d="M{cx - r} {cy - r * 1.6}H{cx + r}V{cy}A{r} {r} 0 0 1 {cx - r} {cy}Z"/></clipPath></defs>'
+    body = f'<defs><radialGradient id="glow"><stop offset="0" stop-color="{RED}" stop-opacity=".42"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient><clipPath id="cut">{dot(cx, cy, r, "#000")}</clipPath></defs>'
     body += dot(cx, cy, r * 1.62, "url(#glow)")
     for i, count in enumerate(weeks):
         a = 2 * math.pi * i / len(weeks) - math.pi / 2
         inner, outer = r + 11, r + 17 + 22 * math.sqrt(count / top)
         colour = LINE if not count else GOLD if count == top else RED
         body += f'<path d="M{cx + inner * math.cos(a):.1f} {cy + inner * math.sin(a):.1f}L{cx + outer * math.cos(a):.1f} {cy + outer * math.sin(a):.1f}" stroke="{colour}" stroke-width="5" stroke-linecap="round"/>'
-    body += dot(cx, cy, r, "url(#disc)")
-    size = r * 2.16
-    body += f'<image clip-path="url(#cut)" href="{image("photo.webp")}" x="{cx - size * 0.49:.1f}" y="{cy + r - size * 1.03:.1f}" width="{size:.1f}" height="{size * 640 / 600:.1f}"/>'
+    body += f'<image clip-path="url(#cut)" href="{image("photo.webp")}" x="{cx - r}" y="{cy - r}" width="{r * 2}" height="{r * 2}"/>'
+    body += dot(cx, cy, r, "none", f' stroke="{RED}" stroke-width="4"')
     # the tools move round the photo
     far = r + 58
     steps = "".join(f"{i * 5}%{{transform:translate({far * math.cos(i * math.pi / 10):.1f}px,{far * math.sin(i * math.pi / 10):.1f}px)}}" for i in range(21))
@@ -217,7 +216,7 @@ CHAT = (
 def about() -> None:
     for name, w, size, room in (("about", 880, 18, 720), ("about-m", 440, 21, 330)):
         pad, body = 16, ""
-        body += f'<clipPath id="f"><circle cx="50" cy="40" r="23"/></clipPath>{dot(50, 40, 23, RED)}<image clip-path="url(#f)" href="{image("face.webp")}" x="24" y="14" width="52"/>'
+        body += f'<clipPath id="f"><circle cx="50" cy="40" r="23"/></clipPath>{dot(50, 40, 23, RED)}<image clip-path="url(#f)" href="{image("face.webp")}" x="27" y="17" width="46"/>'
         body += dot(67, 57, 6.5, TEAL, f' stroke="{CARD}" stroke-width="3"') + text("Balasudhan R", 86, 37, size + 1, INK, BOLD) + text("Ask me anything", 86, 58, size - 3, DIM) + box(1, 80, w - 2, 1, LINE)
         y, n = 102, 0
         for pair in CHAT:

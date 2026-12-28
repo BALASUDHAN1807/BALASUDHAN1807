@@ -60,9 +60,16 @@
 - **Built with:** Python, Flask, PostgreSQL
 - **Try it:** [open the demo](https://campusflow-fawn.vercel.app)
 
+**[CampusFlow](https://github.com/BALASUDHAN1807/Campusflow)** is a queue for college service desks. If you are in class when your number is called, your place is held for a while, but one absent student can never block the line.
+- **Built with:** Python, Flask, PostgreSQL
+- **Try it:** [open the demo](https://campusflow-fawn.vercel.app)
+
 **[8 Puzzle Solver](https://github.com/BALASUDHAN1807/8-puzzle-game)** solves the sliding puzzle with A*, BFS or greedy search, plays back every move and compares the three. On the hardest board, A* looks at about 20,000 positions where BFS needs about 181,000.
 - **Built with:** Python, Flask, JavaScript
 - **Try it:** [play it](https://8-puzzle-game-nu.vercel.app)
+
+**[Mule Account Detector](https://github.com/BALASUDHAN1807/mule-account-detector)** is in progress. It scores bank accounts by their behaviour and money-flow links, to find the ones used to move stolen money. It learns from synthetic data.
+- **Built with:** Python, LightGBM
 
 **[Mule Account Detector](https://github.com/BALASUDHAN1807/mule-account-detector)** is in progress. It scores bank accounts by their behaviour and money-flow links, to find the ones used to move stolen money. It learns from synthetic data.
 - **Built with:** Python, LightGBM
