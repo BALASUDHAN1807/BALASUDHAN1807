@@ -26,7 +26,7 @@ A project that nobody can open is a draft, so all eight below have a live demo.
 <a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/puzzle-dark.svg"><img src="assets/puzzle.svg" width="49%" alt="8 Puzzle Solver. Same answer from a ninth of the search."></picture></a>
 </p>
 
-These figures use real numbers from each project. The details are below, and [all my repositories](https://github.com/BALASUDHAN1807?tab=repositories) are on GitHub.
+Each card shows a real result. The details are below, and [all my repositories](https://github.com/BALASUDHAN1807?tab=repositories) are on GitHub.
 
 ### Machine learning
 
@@ -92,6 +92,6 @@ If you have an internship, a hackathon team or a project where my work fits, ema
 <summary>How this page is made</summary>
 <br>
 
-[`build.py`](build.py) draws every picture here in Python, once for light mode and once for dark. The banner is NASA's daily temperature record for Chennai from 2015 to 2025, the data behind ClimatePred AI. The numbers in the project figures come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [STIX Two](https://github.com/stipub/stixfonts).
+[`build.py`](build.py) draws every picture here in Python, once for light mode and once for dark. The banner is NASA's daily temperature record for Chennai from 2015 to 2025, the data behind ClimatePred AI. The numbers on the project cards come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [STIX Two](https://github.com/stipub/stixfonts).
 
 </details>

@@ -99,128 +99,88 @@ def banner(c, mode: str) -> None:
     picture(HERE / "assets" / f"banner{mode}.svg", w, h, "Balasudhan R. Messy signals in, useful software out.", body, style)
 
 
-# ---------------------------------------------------------------- the project figures, inside x 24 to 376 and y 66 to 232
+# ---------------------------------------------------------------- the project cards, each with a small figure in a 112 by 72 space
 def echogesture(c) -> str:
-    """One square for each test video."""
+    """One square for each test video. The outlined ones were read wrong."""
     right, videos = DATA["echogesture"]["right"], DATA["echogesture"]["videos"]
     return "".join(
-        rect(24 + i % 26 * 13.6, 74 + i // 26 * 15, 11, 11, c.blue) if i < right else rect(25 + i % 26 * 13.6, 75 + i // 26 * 15, 9, 9, "none", c.mark, 2)
+        rect(i % 22 * 5.1, 6 + i // 22 * 5.1, 4, 4, c.blue) if i < right else rect(i % 22 * 5.1 + 0.5, 6.5 + i // 22 * 5.1, 3, 3, "none", c.mark, 1)
         for i in range(videos)
     )
 
 
 def wafersense(c) -> str:
-    """What each part should get, against what the program decided."""
-    names, most, out = ("Pass", "Rework", "Scrap"), 130, ""
-    for r, row in enumerate(DATA["wafer_matrix"]):
-        out += text(names[r], 98, 117 + r * 46, 18, c.grey, "end") + text(names[r], 152 + r * 90, 80, 18, c.grey, "middle")
-        for k, n in enumerate(row):
-            x, y, good = 108 + k * 90, 90 + r * 46, r == k
-            out += rect(x, y, 88, 44, c.blue if good else c.soft) + text(str(n), x + 44, y + 30, 22, c.paper if good else c.mark, "middle", BOLD)
-    return out
+    """What each part should get, against what the program decided: pass, rework, scrap. The diagonal is right."""
+    return "".join(rect(8 + k * 33, 1 + r * 24, 31, 22, c.blue if r == k else c.soft) for r in range(3) for k in range(3))
 
 
 def climatepred(c) -> str:
-    """The average mistake in each city: the model, and the guess "same as today"."""
+    """The average mistake in six cities: the model (filled) and the guess "same as today" (ring)."""
     out = ""
-    for i, (city, (model, guess)) in enumerate(DATA["city_error_c"].items()):
-        y = 76 + i * 26
-        a, b = (150 + (v - 0.8) / 0.55 * 205 for v in (model, guess))
-        out += text(city, 134, y + 6, 18, c.grey, "end") + wire([(146, y), (376, y)], c.soft, 1.5) + wire([(a, y), (b, y)], c.line, 5)
-        out += circle(b, y, 6, c.paper, c.mark, 2.6) + circle(a, y, 7, c.blue)
-        if i == 0:
-            out += rect(b + 10, y - 9, 96, 18, c.paper) + text("simple guess", b + 14, y + 6, 17, c.mark)
-        if i == 5:
-            out += rect(a - 64, y - 9, 54, 18, c.paper) + text("model", a - 14, y + 6, 17, c.blue, "end")
-    return out + text("0.8 °C off", 146, 236, 15, c.grey) + text("1.35 °C off", 376, 236, 15, c.grey, "end")
+    for i, (model, guess) in enumerate(DATA["city_error_c"].values()):
+        y, a, b = 6 + i * 12, *(6 + (v - 0.8) / 0.55 * 102 for v in (model, guess))
+        out += wire([(0, y), (112, y)], c.soft, 1) + wire([(a, y), (b, y)], c.line, 2.5) + circle(b, y, 3, c.paper, c.mark, 1.6) + circle(a, y, 3.6, c.blue)
+    return out
 
 
 def smarthealth(c) -> str:
-    """The four answers. The first two are closed for chest pain."""
-    out = ""
-    for i, name in enumerate(("Routine", "Monitor", "See a doctor", "Emergency")):
-        y, shut = 70 + i * 41, i < 2
-        out += rect(25, y + 1, 208, 32, "none", c.line, 2) if shut else rect(24, y, 210, 34, c.blue)
-        out += text(name, 38, y + 23, 19, c.grey if shut else c.paper)
-        if shut:
-            out += wire([(34, y + 17), (42 + 9.2 * len(name), y + 17)], c.mark, 2)
-    out += wire([(252, 152), (262, 152), (262, 227), (252, 227)], c.mark, 2.4)
-    return out + text("chest pain", 274, 185, 19, c.mark) + text("starts here", 274, 206, 19, c.mark)
+    """The four answers, from routine to emergency. The first two are closed for chest pain."""
+    return "".join(rect(0.75, 1.75 + i * 18, 32 + i * 26, 12.5, "none", c.line, 1.5) if i < 2 else rect(0, 1 + i * 18, 34 + i * 26, 14, c.blue) for i in range(4))
 
 
 def kdbank(c) -> str:
-    """Two payments of 800 from an account with 1,000, sent at the same moment."""
-    out = text("Account: 1,000", 24, 84, 19, c.grey) + wire([(120, 98), (120, 228)], c.line, 1.5)
-    out += text("Pay 800", 106, 132, 19, c.grey, "end") + rect(120, 108, 118, 38, c.blue) + text("paid", 179, 133, 19, c.paper, "middle", BOLD)
-    out += text("Pay 800", 106, 196, 19, c.grey, "end") + rect(121, 173, 116, 36, "none", c.line, 2, ' stroke-dasharray="6 5"') + text("waits", 179, 197, 19, c.grey, "middle")
-    out += wire([(238, 98), (238, 228)], c.line, 1.5) + rect(239.5, 173.5, 118, 35, "none", c.mark, 2.4) + text("refused", 298, 197, 19, c.mark, "middle", BOLD)
-    return out + text("200 left", 252, 133, 19, c.grey)
+    """Two payments at the same moment: the first is paid, the second waits and is refused."""
+    return (rect(0, 10, 54, 20, c.blue) + rect(0.75, 42.75, 52.5, 18.5, "none", c.line, 1.5, ' stroke-dasharray="4 3"')
+            + rect(56.75, 42.75, 54.5, 18.5, "none", c.mark, 1.6) + wire([(55, 2), (55, 70)], c.line, 1))
 
 
 def airguard(c) -> str:
     """The 38 districts, each at its real place."""
-    places, out = {}, ""
-    for name, lat, lon in DATA["districts"]:
-        places[name] = (200 + (lon - 78.5) * 31.5 * 0.98, 66 + (13.2 - lat) * 31.5)
-        out += circle(*places[name], 4.6, c.blue)
-    for name, side in (("Chennai", 1), ("Coimbatore", -1), ("Nagapattinam", 1), ("Kanyakumari", -1)):
-        x, y = places[name]
-        out += circle(x, y, 6.4, c.mark) + text(name, x + 14 * side, y + 6, 18, c.grey, "start" if side > 0 else "end")
-    return out
+    return "".join(circle(56 + (lon - 78.5) * 14, 2 + (13.2 - lat) * 13.6, 2.6, c.mark if name == "Chennai" else c.blue) for name, lat, lon in DATA["districts"])
 
 
 def careerzero(c) -> str:
-    """The game's own formula: what you remember, falling until the next review."""
-    waits = (1, 2, 3, 7, 21)
-
+    """The game's own formula for 20 days: what you remember, falling until the next review."""
     def spot(day, kept):
-        return 58 + day / 20 * 318, 82 + (1 - kept) * 136
+        return day / 20 * 112, 4 + (1 - kept) * 66
 
-    line, dots, day = [], "", 0.0
-    for wait in waits:
-        for i in range(41):
-            if day + wait * i / 40 <= 20:
-                line.append(spot(day + wait * i / 40, 0.7 ** (i / 40)))
+    line, day = [], 0.0
+    for wait in (1, 2, 3, 7, 21):
+        line += [spot(day + wait * i / 40, 0.7 ** (i / 40)) for i in range(41) if day + wait * i / 40 <= 20]
         day += wait
-        if day <= 20:
-            dots += circle(*spot(day, 1), 5.5, c.blue)
     alone = [spot(d / 4, 0.7 ** (d / 4)) for d in range(81)]
-    out = wire([(58, 74), (58, 218), (376, 218)], c.line, 1.5) + text("100%", 50, 88, 16, c.grey, "end") + text("0", 50, 222, 16, c.grey, "end")
-    out += wire(alone, c.mark, 2.4, ' stroke-dasharray="6 5"') + wire(line, c.blue, 3) + dots
-    return out + text("with reviews", 376, 154, 18, c.blue, "end") + text("without", 176, 186, 18, c.mark) + text("20 days", 376, 236, 16, c.grey, "end")
+    return wire([(0, 71), (112, 71)], c.line, 1) + wire(alone, c.mark, 1.6, ' stroke-dasharray="4 3"') + wire(line, c.blue, 2.2)
 
 
 def puzzle(c) -> str:
-    """How many positions each search looks at, for every move away from the start of the hardest board."""
-    steps, out = DATA["puzzle_positions_by_step"], wire([(24, 222), (376, 222)], c.line, 1.5)
-    most = max(steps["bfs"])
+    """Positions looked at for every move from the start of the hardest board: BFS behind, A* in front."""
+    steps, out = DATA["puzzle_positions_by_step"], wire([(0, 71), (112, 71)], c.line, 1)
     for i in range(32):
-        a, b = (steps[k][i] / most * 148 for k in ("bfs", "astar"))
-        x = 24 + i * 11
-        out += rect(x, 222 - a, 9.4, a, c.line) + rect(x, 222 - b, 9.4, b, c.blue)
-    out += text("BFS looks at", 24, 92, 18, c.grey) + text("181,439", 24, 114, 22, c.grey, font=BOLD)
-    out += text("moves from the start", 376, 240, 15, c.grey, "end")
-    return out + text("A* looks at", 24, 150, 18, c.blue) + text("20,291", 24, 172, 22, c.blue, font=BOLD)
+        for k, colour in (("bfs", c.line), ("astar", c.blue)):
+            tall = steps[k][i] / max(steps["bfs"]) * 66
+            out += rect(i * 3.5, 70.5 - tall, 2.8, tall, colour)
+    return out
 
 
 FIGURES = {
-    "echogesture": ("EchoGesture", "217 of 258 test videos read correctly", echogesture),
-    "wafersense": ("WaferSense AI", "292 of 307 test parts judged correctly", wafersense),
-    "climatepred": ("ClimatePred AI", "Closer than a simple guess in all six cities", climatepred),
-    "smarthealth": ("SmartHealth AI", "Chest pain is never marked as routine", smarthealth),
-    "kdbank": ("KDBank", "Two payments at once can't overdraw", kdbank),
-    "airguard": ("AirGuard TN", "Live air quality for all 38 districts", airguard),
-    "careerzero": ("CAREER//ZERO", "Topics return just before you forget them", careerzero),
-    "puzzle": ("8 Puzzle Solver", "Same answer from a ninth of the search", puzzle),
+    "echogesture": ("EchoGesture", ("217 of 258 test videos", "read correctly"), echogesture),
+    "wafersense": ("WaferSense AI", ("292 of 307 test parts", "judged correctly"), wafersense),
+    "climatepred": ("ClimatePred AI", ("Closer than a simple guess", "in all six cities"), climatepred),
+    "smarthealth": ("SmartHealth AI", ("Chest pain is never", "marked as routine"), smarthealth),
+    "kdbank": ("KDBank", ("Two payments at once", "can't overdraw"), kdbank),
+    "airguard": ("AirGuard TN", ("Live air quality for", "all 38 districts"), airguard),
+    "careerzero": ("CAREER//ZERO", ("Topics return just before", "you forget them"), careerzero),
+    "puzzle": ("8 Puzzle Solver", ("Same answer from a ninth", "of the search"), puzzle),
 }
 
 
 def figures(c, mode: str) -> None:
-    w, h = 400, 290
+    w, h = 400, 116
     for file, (name, finding, draw) in FIGURES.items():
-        body = rect(0.75, 0.75, w - 1.5, h - 1.5, c.paper, c.line, 1.5) + text(name, 24, 44, 28, c.ink, font=BOLD)
-        body += draw(c) + text(finding, 24, 268, 19, c.ink)
-        picture(HERE / "assets" / f"{file}{mode}.svg", w, h, f"{name}. {finding}.", body)
+        body = rect(0.5, 0.5, w - 1, h - 1, c.paper, c.line, 1) + text(name, 22, 41, 24, c.ink, font=BOLD)
+        body += "".join(text(line, 22, 69 + i * 22, 17, c.grey) for i, line in enumerate(finding))
+        body += f'<g transform="translate(266 22)">{draw(c)}</g>'
+        picture(HERE / "assets" / f"{file}{mode}.svg", w, h, f"{name}. {' '.join(finding)}.", body)
 
 
 # ---------------------------------------------------------------- the activity chart
