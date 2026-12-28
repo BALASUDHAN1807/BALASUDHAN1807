@@ -5,7 +5,7 @@
     python build.py activity DIR    the activity charts, from GitHub's own numbers (needs GITHUB_TOKEN)
 
 Every figure shows something real about its project. The numbers come from the project repositories and
-are kept in data.json. Each picture is drawn twice, for GitHub's light and dark mode.
+are kept in data.json.
 """
 
 import json
@@ -23,10 +23,8 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).parent
 USER = "BALASUDHAN1807"
 DATA = json.loads((HERE / "data.json").read_text())
-MODES = {
-    "": SimpleNamespace(paper="#F7F9FB", ink="#14263D", blue="#17375E", grey="#4A5B6E", line="#C5D0DC", soft="#DFE6EE", mark="#A5650A"),
-    "-dark": SimpleNamespace(paper="#111B28", ink="#EAF0F7", blue="#8FB5E3", grey="#A3B3C5", line="#33445A", soft="#213147", mark="#E3A94F"),
-}
+# Black and crimson, the same on GitHub's light and dark pages. The names say what each colour is for.
+COLOURS = SimpleNamespace(paper="#0A0A0B", ink="#FFFFFF", main="#DC143C", grey="#CDBEC2", line="#5E1D2C", soft="#351019", mark="#FFFFFF")
 
 
 class Font:
@@ -76,7 +74,7 @@ def picture(path: Path, width: float, height: float, title: str, body: str, styl
 
 
 # ---------------------------------------------------------------- the banner
-def banner(c, mode: str) -> None:
+def banner(c) -> None:
     """Eleven years of daily heat in Chennai: messy, until the average shows the pattern."""
     w, h, left, right, top, bottom = 960, 350, 54, 934, 106, 312
     days = [value for year in DATA["chennai_daily_high_c"].values() for value in year[:365]]
@@ -86,9 +84,9 @@ def banner(c, mode: str) -> None:
     def spot(day, value):
         return left + day / 364 * (right - left), bottom - (value - low) / (high - low) * (bottom - top)
 
-    body = rect(0, 0, w, h, c.paper) + rect(0, 0, 14, h, c.blue)
+    body = rect(0, 0, w, h, c.paper) + rect(0, 0, 14, h, c.main)
     body += text("Balasudhan R", left - 3, 82, 76, c.ink, font=BOLD) + text("Messy signals in, useful software out.", left, 124, 27, c.grey)
-    body += f'<g id="days" opacity=".34">{"".join(wire([spot(i, v) for i, v in enumerate(y)], c.blue, 0.8) for y in years)}</g>'
+    body += f'<g id="days" opacity=".6">{"".join(wire([spot(i, v) for i, v in enumerate(y)], c.main, 0.8) for y in years)}</g>'
     mean = []
     for day in range(365):  # the average of all years, over two weeks
         near = [y[d % 365] for y in years for d in range(day - 7, day + 8) if d % 365 < len(y)]
@@ -96,7 +94,7 @@ def banner(c, mode: str) -> None:
     body += wire(mean, c.paper, 8) + wire(mean, c.mark, 3.6, ' id="mean" pathLength="1" stroke-dasharray="1"')
     body += text("Each thin line is one year of daily temperatures in Chennai. The thick line is the pattern inside them.", left, 336, 16, c.grey)
     style = "@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#mean{animation:draw 2.4s .5s ease-in-out backwards}"
-    picture(HERE / "assets" / f"banner{mode}.svg", w, h, "Balasudhan R. Messy signals in, useful software out.", body, style)
+    picture(HERE / "assets" / "banner.svg", w, h, "Balasudhan R. Messy signals in, useful software out.", body, style)
 
 
 # ---------------------------------------------------------------- the project cards, each with a small figure in a 112 by 72 space
@@ -104,14 +102,14 @@ def echogesture(c) -> str:
     """One square for each test video. The outlined ones were read wrong."""
     right, videos = DATA["echogesture"]["right"], DATA["echogesture"]["videos"]
     return "".join(
-        rect(i % 22 * 5.1, 6 + i // 22 * 5.1, 4, 4, c.blue) if i < right else rect(i % 22 * 5.1 + 0.5, 6.5 + i // 22 * 5.1, 3, 3, "none", c.mark, 1)
+        rect(i % 22 * 5.1, 6 + i // 22 * 5.1, 4, 4, c.main) if i < right else rect(i % 22 * 5.1 + 0.5, 6.5 + i // 22 * 5.1, 3, 3, "none", c.mark, 1)
         for i in range(videos)
     )
 
 
 def wafersense(c) -> str:
     """What each part should get, against what the program decided: pass, rework, scrap. The diagonal is right."""
-    return "".join(rect(8 + k * 33, 1 + r * 24, 31, 22, c.blue if r == k else c.soft) for r in range(3) for k in range(3))
+    return "".join(rect(8 + k * 33, 1 + r * 24, 31, 22, c.main if r == k else c.soft) for r in range(3) for k in range(3))
 
 
 def climatepred(c) -> str:
@@ -119,24 +117,24 @@ def climatepred(c) -> str:
     out = ""
     for i, (model, guess) in enumerate(DATA["city_error_c"].values()):
         y, a, b = 6 + i * 12, *(6 + (v - 0.8) / 0.55 * 102 for v in (model, guess))
-        out += wire([(0, y), (112, y)], c.soft, 1) + wire([(a, y), (b, y)], c.line, 2.5) + circle(b, y, 3, c.paper, c.mark, 1.6) + circle(a, y, 3.6, c.blue)
+        out += wire([(0, y), (112, y)], c.soft, 1) + wire([(a, y), (b, y)], c.line, 2.5) + circle(b, y, 3, c.paper, c.mark, 1.6) + circle(a, y, 3.6, c.main)
     return out
 
 
 def smarthealth(c) -> str:
     """The four answers, from routine to emergency. The first two are closed for chest pain."""
-    return "".join(rect(0.75, 1.75 + i * 18, 32 + i * 26, 12.5, "none", c.line, 1.5) if i < 2 else rect(0, 1 + i * 18, 34 + i * 26, 14, c.blue) for i in range(4))
+    return "".join(rect(0.75, 1.75 + i * 18, 32 + i * 26, 12.5, "none", c.line, 1.5) if i < 2 else rect(0, 1 + i * 18, 34 + i * 26, 14, c.main) for i in range(4))
 
 
 def kdbank(c) -> str:
     """Two payments at the same moment: the first is paid, the second waits and is refused."""
-    return (rect(0, 10, 54, 20, c.blue) + rect(0.75, 42.75, 52.5, 18.5, "none", c.line, 1.5, ' stroke-dasharray="4 3"')
+    return (rect(0, 10, 54, 20, c.main) + rect(0.75, 42.75, 52.5, 18.5, "none", c.line, 1.5, ' stroke-dasharray="4 3"')
             + rect(56.75, 42.75, 54.5, 18.5, "none", c.mark, 1.6) + wire([(55, 2), (55, 70)], c.line, 1))
 
 
 def airguard(c) -> str:
     """The 38 districts, each at its real place."""
-    return "".join(circle(56 + (lon - 78.5) * 14, 2 + (13.2 - lat) * 13.6, 2.6, c.mark if name == "Chennai" else c.blue) for name, lat, lon in DATA["districts"])
+    return "".join(circle(56 + (lon - 78.5) * 14, 2 + (13.2 - lat) * 13.6, 2.6, c.mark if name == "Chennai" else c.main) for name, lat, lon in DATA["districts"])
 
 
 def careerzero(c) -> str:
@@ -149,14 +147,14 @@ def careerzero(c) -> str:
         line += [spot(day + wait * i / 40, 0.7 ** (i / 40)) for i in range(41) if day + wait * i / 40 <= 20]
         day += wait
     alone = [spot(d / 4, 0.7 ** (d / 4)) for d in range(81)]
-    return wire([(0, 71), (112, 71)], c.line, 1) + wire(alone, c.mark, 1.6, ' stroke-dasharray="4 3"') + wire(line, c.blue, 2.2)
+    return wire([(0, 71), (112, 71)], c.line, 1) + wire(alone, c.mark, 1.6, ' stroke-dasharray="4 3"') + wire(line, c.main, 2.2)
 
 
 def puzzle(c) -> str:
     """Positions looked at for every move from the start of the hardest board: BFS behind, A* in front."""
     steps, out = DATA["puzzle_positions_by_step"], wire([(0, 71), (112, 71)], c.line, 1)
     for i in range(32):
-        for k, colour in (("bfs", c.line), ("astar", c.blue)):
+        for k, colour in (("bfs", c.line), ("astar", c.main)):
             tall = steps[k][i] / max(steps["bfs"]) * 66
             out += rect(i * 3.5, 70.5 - tall, 2.8, tall, colour)
     return out
@@ -174,13 +172,13 @@ FIGURES = {
 }
 
 
-def figures(c, mode: str) -> None:
+def figures(c) -> None:
     w, h = 400, 116
     for file, (name, finding, draw) in FIGURES.items():
-        body = rect(0.5, 0.5, w - 1, h - 1, c.paper, c.line, 1) + text(name, 22, 41, 24, c.ink, font=BOLD)
-        body += "".join(text(line, 22, 69 + i * 22, 17, c.grey) for i, line in enumerate(finding))
+        body = rect(0.5, 0.5, w - 1, h - 1, c.paper, c.line, 1) + rect(0, 0, 6, h, c.main) + text(name, 26, 41, 24, c.ink, font=BOLD)
+        body += "".join(text(line, 26, 69 + i * 22, 17, c.grey) for i, line in enumerate(finding))
         body += f'<g transform="translate(266 22)">{draw(c)}</g>'
-        picture(HERE / "assets" / f"{file}{mode}.svg", w, h, f"{name}. {' '.join(finding)}.", body)
+        picture(HERE / "assets" / f"{file}.svg", w, h, f"{name}. {' '.join(finding)}.", body)
 
 
 # ---------------------------------------------------------------- the activity chart
@@ -207,7 +205,7 @@ def activity(c, total: int, weeks: list, path: Path) -> None:
     peak, month = max(range(len(weeks)), key=lambda i: weeks[i][1]), None
     for i, (day, n) in enumerate(weeks):
         x, size = left + i * step, max(n / most * tall, 3 if n else 0)
-        body += rect(x + 1.5, base - size, step - 3, size, c.mark if i == peak else c.blue) if n else ""
+        body += rect(x + 1.5, base - size, step - 3, size, c.mark if i == peak else c.main) if n else ""
         if day.month != month and day.day <= 7 and i < len(weeks) - 1:
             body += text(f"{day:%b}", x + 1.5, 246, 18, c.grey)
         month = day.month
@@ -218,9 +216,8 @@ def activity(c, total: int, weeks: list, path: Path) -> None:
 
 if __name__ == "__main__":
     numbers = contributions(os.environ["GITHUB_TOKEN"]) if sys.argv[1:2] == ["activity"] else None
-    for mode, colours in MODES.items():
-        if numbers:
-            activity(colours, *numbers, Path(sys.argv[2]) / f"activity{mode}.svg")
-        else:
-            banner(colours, mode)
-            figures(colours, mode)
+    if numbers:
+        activity(COLOURS, *numbers, Path(sys.argv[2]) / "activity.svg")
+    else:
+        banner(COLOURS)
+        figures(COLOURS)

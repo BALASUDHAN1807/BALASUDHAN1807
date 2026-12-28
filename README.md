@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner.svg" width="100%" alt="Balasudhan R. Messy signals in, useful software out."></picture>
+<img src="assets/banner.svg" width="100%" alt="Balasudhan R. Messy signals in, useful software out.">
 
 # Vanakkam, I'm Balasudhan
 
@@ -16,14 +16,14 @@ A project that nobody can open is a draft, so all eight below have a live demo.
 ## Projects
 
 <p align="center">
-<a href="https://github.com/BALASUDHAN1807/echogesture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/echogesture-dark.svg"><img src="assets/echogesture.svg" width="49%" alt="EchoGesture. 217 of 258 test videos read correctly."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wafersense-dark.svg"><img src="assets/wafersense.svg" width="49%" alt="WaferSense AI. 292 of 307 test parts judged correctly."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/climatepred-dark.svg"><img src="assets/climatepred.svg" width="49%" alt="ClimatePred AI. Closer than a simple guess in all six cities."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/smart_health_ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smarthealth-dark.svg"><img src="assets/smarthealth.svg" width="49%" alt="SmartHealth AI. Chest pain is never marked as routine."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/onlinebanking"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kdbank-dark.svg"><img src="assets/kdbank.svg" width="49%" alt="KDBank. Two payments at once can't overdraw."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/airguard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/airguard-dark.svg"><img src="assets/airguard.svg" width="49%" alt="AirGuard TN. Live air quality for all 38 districts."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/careerzero-dark.svg"><img src="assets/careerzero.svg" width="49%" alt="CAREER//ZERO. Topics return just before you forget them."></picture></a>
-<a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/puzzle-dark.svg"><img src="assets/puzzle.svg" width="49%" alt="8 Puzzle Solver. Same answer from a ninth of the search."></picture></a>
+<a href="https://github.com/BALASUDHAN1807/echogesture"><img src="assets/echogesture.svg" width="49%" alt="EchoGesture. 217 of 258 test videos read correctly."></a>
+<a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><img src="assets/wafersense.svg" width="49%" alt="WaferSense AI. 292 of 307 test parts judged correctly."></a>
+<a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><img src="assets/climatepred.svg" width="49%" alt="ClimatePred AI. Closer than a simple guess in all six cities."></a>
+<a href="https://github.com/BALASUDHAN1807/smart_health_ai"><img src="assets/smarthealth.svg" width="49%" alt="SmartHealth AI. Chest pain is never marked as routine."></a>
+<a href="https://github.com/BALASUDHAN1807/onlinebanking"><img src="assets/kdbank.svg" width="49%" alt="KDBank. Two payments at once can't overdraw."></a>
+<a href="https://github.com/BALASUDHAN1807/airguard"><img src="assets/airguard.svg" width="49%" alt="AirGuard TN. Live air quality for all 38 districts."></a>
+<a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><img src="assets/careerzero.svg" width="49%" alt="CAREER//ZERO. Topics return just before you forget them."></a>
+<a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><img src="assets/puzzle.svg" width="49%" alt="8 Puzzle Solver. Same answer from a ninth of the search."></a>
 </p>
 
 Each card shows a real result. The details are below, and [all my repositories](https://github.com/BALASUDHAN1807?tab=repositories) are on GitHub.
@@ -82,7 +82,7 @@ I also know C, C++, JavaScript, MongoDB and Linux, and I practise [data structur
 
 ## Activity
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity.svg" width="100%" alt="My GitHub contributions in the last year, one column for each week"></picture>
+<img src="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity.svg" width="100%" alt="My GitHub contributions in the last year, one column for each week">
 
 ## Get in touch
 
@@ -92,6 +92,6 @@ If you have an internship, a hackathon team or a project where my work fits, ema
 <summary>How this page is made</summary>
 <br>
 
-[`build.py`](build.py) draws every picture here in Python, once for light mode and once for dark. The banner is NASA's daily temperature record for Chennai from 2015 to 2025, the data behind ClimatePred AI. The numbers on the project cards come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [STIX Two](https://github.com/stipub/stixfonts).
+[`build.py`](build.py) draws every picture here in Python. The banner is NASA's daily temperature record for Chennai from 2015 to 2025, the data behind ClimatePred AI. The numbers on the project cards come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [STIX Two](https://github.com/stipub/stixfonts).
 
 </details>
