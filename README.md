@@ -1,32 +1,25 @@
-<img src="assets/banner.svg" width="100%" alt="Balasudhan R. Messy signals in, useful software out.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner.svg" width="100%" alt="Balasudhan R. Computer science student working in AI and machine learning. SRM Institute of Science and Technology, 2028. Open to internships."></picture>
 
-# Vanakkam, I'm Balasudhan
+## Selected work
 
-I'm a computer science student who builds applied machine learning and the web apps around it. My projects start with a messy signal, like a camera image, a sensor reading or someone describing a symptom, and end as something a person can open and use.
+<p><a href="https://github.com/BALASUDHAN1807/echogesture"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/echogesture-dark.svg"><img src="assets/echogesture.svg" width="84%" alt="EchoGesture. Reads 100 American Sign Language words from a camera. No video is stored or sent. Result: 84.1% of 258 real test videos read right. Opens the code."></picture></a><a href="https://echogesture.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of EchoGesture"></picture></a><a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wafersense-dark.svg"><img src="assets/wafersense.svg" width="84%" alt="WaferSense AI. Finds defects on chip packages, measures them, and decides pass, rework or scrap. Result: 95.1% of 307 generated test parts right. Opens the code."></picture></a><a href="https://semiconductor-qc.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of WaferSense AI"></picture></a><a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/climatepred-dark.svg"><img src="assets/climatepred.svg" width="84%" alt="ClimatePred AI. Predicts tomorrow's highest temperature in six Tamil Nadu cities, and shows why. Result: 1.0 °C average error on days it never saw. Opens the code."></picture></a><a href="https://climatepred-ai.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of ClimatePred AI"></picture></a><a href="https://github.com/BALASUDHAN1807/smart_health_ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/smarthealth-dark.svg"><img src="assets/smarthealth.svg" width="84%" alt="SmartHealth AI. Turns symptoms into a clear report. The code checks the AI's answer. Information, not a diagnosis. Result: 4 urgency levels, chest pain never the lowest. Opens the code."></picture></a><a href="https://smart-health-ai-t1l2.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of SmartHealth AI"></picture></a><a href="https://github.com/BALASUDHAN1807/onlinebanking"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kdbank-dark.svg"><img src="assets/kdbank.svg" width="84%" alt="KDBank. An online bank with transfers, statements, one-time codes and a staff page. No real money. Result: 1 of 2 transfers paid when money covers one. Opens the code."></picture></a><a href="https://kdbank-demo.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of KDBank"></picture></a><a href="https://github.com/BALASUDHAN1807/airguard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/airguard-dark.svg"><img src="assets/airguard.svg" width="84%" alt="AirGuard TN. Live air quality and a 24-hour forecast, with health advice for people at higher risk. Result: 38 districts, all of Tamil Nadu. Opens the code."></picture></a><a href="https://airguard-sy6i.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of AirGuard TN"></picture></a><a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/careerzero-dark.svg"><img src="assets/careerzero.svg" width="84%" alt="CAREER//ZERO. A placement-prep game that brings a topic back just as you start to forget it. Result: 70% memory left when a topic comes back. Opens the code."></picture></a><a href="https://balasudhan1807.github.io/CAREER-ZERO/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of CAREER//ZERO"></picture></a><a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/puzzle-dark.svg"><img src="assets/puzzle.svg" width="84%" alt="8 Puzzle Solver. Solves the sliding puzzle in three ways, plays back every move and compares them. Result: 1/9 of the search that BFS needs, with A*. Opens the code."></picture></a><a href="https://8-puzzle-game-nu.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg"><img src="assets/demo.svg" width="15.9%" alt="Live demo of 8 Puzzle Solver"></picture></a></p>
 
-A project that nobody can open is a draft, so all eight below have a live demo.
+Click a project to open its code. The demos run on free hosting, so the first visit can take up to a minute.
 
-<table>
-<tr><td><b>Looking for</b></td><td>An internship in AI and machine learning</td></tr>
-<tr><td><b>Studying</b></td><td>B.Tech in Computer Science and Engineering, SRM Institute of Science and Technology, 2024 to 2028</td></tr>
-<tr><td><b>Based in</b></td><td>Kattankulathur, Tamil Nadu, India</td></tr>
-<tr><td><b>Reach me</b></td><td><a href="mailto:rbalasudhan1807@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/rbalasudhan/">LinkedIn</a> or my <a href="https://balasudhan-portfolio.vercel.app">portfolio</a></td></tr>
-</table>
+## Skills, and where I used them
 
-## Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills.svg" width="100%" alt="Computer vision: YOLO11, U-Net, MediaPipe, OpenCV, used in WaferSense AI, EchoGesture. Machine learning: PyTorch, scikit-learn, XGBoost, SHAP, used in EchoGesture, ClimatePred AI. Python back ends: Flask, FastAPI, used in AirGuard TN, SmartHealth AI. Java: Servlets, JSP, JUnit, Maven, used in KDBank. Databases: MySQL, PostgreSQL, SQLite, used in KDBank, CAREER//ZERO. Shipping: Docker, GitHub Actions, Vercel, Render, used in KDBank, AirGuard TN."></picture>
 
-<p align="center">
-<a href="https://github.com/BALASUDHAN1807/echogesture"><img src="assets/echogesture.svg" width="49%" alt="EchoGesture. 217 of 258 test videos read correctly."></a>
-<a href="https://github.com/BALASUDHAN1807/WaferSense-AI"><img src="assets/wafersense.svg" width="49%" alt="WaferSense AI. 292 of 307 test parts judged correctly."></a>
-<a href="https://github.com/BALASUDHAN1807/CLIMATEPRED-X"><img src="assets/climatepred.svg" width="49%" alt="ClimatePred AI. Closer than a simple guess in all six cities."></a>
-<a href="https://github.com/BALASUDHAN1807/smart_health_ai"><img src="assets/smarthealth.svg" width="49%" alt="SmartHealth AI. Chest pain is never marked as routine."></a>
-<a href="https://github.com/BALASUDHAN1807/onlinebanking"><img src="assets/kdbank.svg" width="49%" alt="KDBank. Two payments at once can't overdraw."></a>
-<a href="https://github.com/BALASUDHAN1807/airguard"><img src="assets/airguard.svg" width="49%" alt="AirGuard TN. Live air quality for all 38 districts."></a>
-<a href="https://github.com/BALASUDHAN1807/CAREER-ZERO"><img src="assets/careerzero.svg" width="49%" alt="CAREER//ZERO. Topics return just before you forget them."></a>
-<a href="https://github.com/BALASUDHAN1807/8-puzzle-game"><img src="assets/puzzle.svg" width="49%" alt="8 Puzzle Solver. Same answer from a ninth of the search."></a>
-</p>
+## Activity
 
-Each card shows a real result. The details are below, and [all my repositories](https://github.com/BALASUDHAN1807?tab=repositories) are on GitHub.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity.svg" width="100%" alt="My GitHub contributions in the last year, one column for each week"></picture>
+
+## Contact
+
+<p><a href="mailto:rbalasudhan1807@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/email-dark.svg"><img src="assets/email.svg" width="32.6%" alt="Email"></picture></a> <a href="https://www.linkedin.com/in/rbalasudhan/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-dark.svg"><img src="assets/linkedin.svg" width="32.6%" alt="LinkedIn"></picture></a> <a href="https://balasudhan-portfolio.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><img src="assets/portfolio.svg" width="32.6%" alt="Portfolio"></picture></a></p>
+
+<details>
+<summary>Read this page as text</summary>
 
 ### Machine learning
 
@@ -69,7 +62,7 @@ Each card shows a real result. The details are below, and [all my repositories](
 
 The demos run on free hosting, so the first visit can take up to a minute.
 
-## Skills, and where I used them
+### Skills
 
 - **Computer vision:** YOLO11, U-Net, MediaPipe, OpenCV. Used in WaferSense AI and EchoGesture.
 - **Machine learning:** PyTorch, scikit-learn, XGBoost, SHAP, pandas. Used in EchoGesture, WaferSense AI and ClimatePred AI.
@@ -80,18 +73,12 @@ The demos run on free hosting, so the first visit can take up to a minute.
 
 I also know C, C++, JavaScript, MongoDB and Linux, and I practise [data structures and algorithms](https://github.com/BALASUDHAN1807/DSA-problems) in Java on LeetCode.
 
-## Activity
+### Contact
 
-<img src="https://raw.githubusercontent.com/BALASUDHAN1807/BALASUDHAN1807/output/activity.svg" width="100%" alt="My GitHub contributions in the last year, one column for each week">
+[rbalasudhan1807@gmail.com](mailto:rbalasudhan1807@gmail.com), [LinkedIn](https://www.linkedin.com/in/rbalasudhan/), [portfolio](https://balasudhan-portfolio.vercel.app), [all repositories](https://github.com/BALASUDHAN1807?tab=repositories)
 
-## Get in touch
+### How this page is made
 
-If you have an internship, a hackathon team or a project where my work fits, email me at [rbalasudhan1807@gmail.com](mailto:rbalasudhan1807@gmail.com).
-
-<details>
-<summary>How this page is made</summary>
-<br>
-
-[`build.py`](build.py) draws every picture here in Python. The banner is NASA's daily temperature record for Chennai from 2015 to 2025, the data behind ClimatePred AI. The numbers on the project cards come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [STIX Two](https://github.com/stipub/stixfonts).
+[`build.py`](build.py) draws every picture in Python, for GitHub's light and dark pages. The figure at the top is NASA's temperature record for Chennai, the data behind ClimatePred AI. The numbers come from each project's own tests and code, and are kept in [`data.json`](data.json). A [GitHub Action](.github/workflows/activity.yml) redraws the activity chart once a day. The letters are [IBM Plex Sans](https://github.com/IBM/plex).
 
 </details>

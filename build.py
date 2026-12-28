@@ -1,11 +1,11 @@
 """Draws the pictures on this page.
 
     pip install fonttools brotli
-    python build.py                 the banner and the project figures, into assets/
+    python build.py                 the banner, projects, skills and contact, into assets/
     python build.py activity DIR    the activity charts, from GitHub's own numbers (needs GITHUB_TOKEN)
 
 Every figure shows something real about its project. The numbers come from the project repositories and
-are kept in data.json.
+are kept in data.json. Each picture is drawn twice, for GitHub's light and dark pages, without a background.
 """
 
 import json
@@ -23,13 +23,16 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).parent
 USER = "BALASUDHAN1807"
 DATA = json.loads((HERE / "data.json").read_text())
-# Black and crimson, the same on GitHub's light and dark pages. The names say what each colour is for.
-COLOURS = SimpleNamespace(paper="#0A0A0B", ink="#FFFFFF", main="#DC143C", grey="#CDBEC2", line="#5E1D2C", soft="#351019", mark="#FFFFFF")
+# page: GitHub's own background. One accent, used only where something stands out.
+MODES = {
+    "": SimpleNamespace(page="#FFFFFF", ink="#1B1D21", main="#4A4F57", grey="#5C626B", line="#C9CDD3", soft="#E4E6EA", mark="#A31621"),
+    "-dark": SimpleNamespace(page="#0D1117", ink="#F2F4F7", main="#B4BBC5", grey="#9AA2AE", line="#3A414B", soft="#232932", mark="#E0525C"),
+}
 
 
 class Font:
     def __init__(self, weight: int):
-        font = TTFont(HERE / "fonts" / f"stix-two-text-latin-{weight}-normal.woff2")
+        font = TTFont(HERE / "fonts" / f"ibm-plex-sans-latin-{weight}-normal.woff2")
         self.glyphs, self.cmap, self.units = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
 
 
@@ -74,30 +77,47 @@ def picture(path: Path, width: float, height: float, title: str, body: str, styl
 
 
 # ---------------------------------------------------------------- the banner
-def banner(c) -> None:
-    """Eleven years of daily heat in Chennai: messy, until the average shows the pattern."""
-    w, h, left, right, top, bottom = 960, 350, 54, 934, 106, 312
-    days = [value for year in DATA["chennai_daily_high_c"].values() for value in year[:365]]
-    years = [days[i : i + 365] for i in range(287, len(days), 365)]  # from mid October, so that the hot months stand beside the name
-    low, high = min(map(min, years)), max(map(max, years))
+def surface(c, x0: float, y0: float, size: float) -> str:
+    """Ten years of heat in Chennai as a surface: weeks across, years in depth, temperature as height. It turns slowly."""
+    days = [v for year in DATA["chennai_daily_high_c"].values() for v in year[:365]]
+    years = [days[i : i + 364] for i in range(287, len(days) - 363, 365)]      # from mid October
+    weeks = [[sum(y[d : d + 7]) / 7 for d in range(0, 364, 7)] for y in years]
+    low, frames, out = min(map(min, weeks)), 24, ""
+    pitch = math.radians(27)
 
-    def spot(day, value):
-        return left + day / 364 * (right - left), bottom - (value - low) / (high - low) * (bottom - top)
+    def spot(week, year, value, yaw):
+        x, z = week / 51 * 2 - 1, (year / (len(weeks) - 1) * 2 - 1) * 0.62
+        a, depth = x * math.cos(yaw) - z * math.sin(yaw), x * math.sin(yaw) + z * math.cos(yaw)
+        near = 1 / (1 - depth * 0.14)
+        return x0 + a * size * near, y0 + (depth * math.sin(pitch) * size - (value - low) * 7.4 * math.cos(pitch)) * near
 
-    body = rect(0, 0, w, h, c.paper) + rect(0, 0, 14, h, c.main)
-    body += text("Balasudhan R", left - 3, 82, 76, c.ink, font=BOLD) + text("Messy signals in, useful software out.", left, 124, 27, c.grey)
-    body += f'<g id="days" opacity=".6">{"".join(wire([spot(i, v) for i, v in enumerate(y)], c.main, 0.8) for y in years)}</g>'
-    mean = []
-    for day in range(365):  # the average of all years, over two weeks
-        near = [y[d % 365] for y in years for d in range(day - 7, day + 8) if d % 365 < len(y)]
-        mean.append(spot(day, sum(near) / len(near)))
-    body += wire(mean, c.paper, 8) + wire(mean, c.mark, 3.6, ' id="mean" pathLength="1" stroke-dasharray="1"')
-    body += text("Each thin line is one year of daily temperatures in Chennai. The thick line is the pattern inside them.", left, 336, 16, c.grey)
-    style = "@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#mean{animation:draw 2.4s .5s ease-in-out backwards}"
-    picture(HERE / "assets" / "banner.svg", w, h, "Balasudhan R. Messy signals in, useful software out.", body, style)
+    def moves(points):
+        steps = [points(math.radians(16) * math.sin(math.tau * k / frames) - math.radians(14)) for k in range(frames + 1)]
+        lines = [" ".join(f"{x:.1f},{y:.1f}" for x, y in p) for p in steps]
+        return lines[0], f'<animate attributeName="points" values="{";".join(lines)}" dur="40s" repeatCount="indefinite"/>'
+
+    for n, year in enumerate(weeks):      # from the back to the front, each hiding what is behind it
+        ridge = lambda yaw: [spot(i, n, v, yaw) for i, v in enumerate(year)]      # noqa: B023, E731
+        first, motion = moves(lambda yaw: [*ridge(yaw), spot(51, n, low - 2, yaw), spot(0, n, low - 2, yaw)])      # noqa: B023
+        out += f'<polygon points="{first}" fill="{c.page}">{motion}</polygon>'
+        first, motion = moves(ridge)
+        out += f'<polyline points="{first}" fill="none" stroke="url(#heat)" stroke-width="1.5" stroke-linejoin="round" opacity="{0.45 + 0.55 * n / (len(weeks) - 1):.2f}">{motion}</polyline>'
+    return (f'<linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c.mark}"/><stop offset=".3" stop-color="{c.mark}"/>'
+            f'<stop offset=".62" stop-color="{c.main}"/><stop offset="1" stop-color="{c.main}"/></linearGradient>') + out
 
 
-# ---------------------------------------------------------------- the project cards, each with a small figure in a 112 by 72 space
+def banner(c, mode: str) -> None:
+    w, h = 880, 300
+    body = surface(c, 634, 168, 203)
+    body += text("Balasudhan R", -3, 92, 56, c.ink, font=BOLD)
+    body += text("Computer science student working in", 0, 134, 21, c.grey) + text("AI and machine learning", 0, 162, 21, c.grey)
+    body += rect(0, 196, 36, 2.5, c.mark) + text("SRM Institute of Science and Technology, 2028", 0, 234, 17, c.grey)
+    body += text("Open to internships", 0, 260, 17, c.ink, font=BOLD)
+    body += text("Weekly heat in Chennai, one line a year, 2015 to 2025", 880, 292, 14, c.grey, "end")
+    picture(HERE / "assets" / f"banner{mode}.svg", w, h, "Balasudhan R. Computer science student working in AI and machine learning. SRM Institute of Science and Technology, 2028. Open to internships.", body)
+
+
+# ---------------------------------------------------------------- the projects: a small figure for each, in a 112 by 72 space
 def echogesture(c) -> str:
     """One square for each test video. The outlined ones were read wrong."""
     right, videos = DATA["echogesture"]["right"], DATA["echogesture"]["videos"]
@@ -117,7 +137,7 @@ def climatepred(c) -> str:
     out = ""
     for i, (model, guess) in enumerate(DATA["city_error_c"].values()):
         y, a, b = 6 + i * 12, *(6 + (v - 0.8) / 0.55 * 102 for v in (model, guess))
-        out += wire([(0, y), (112, y)], c.soft, 1) + wire([(a, y), (b, y)], c.line, 2.5) + circle(b, y, 3, c.paper, c.mark, 1.6) + circle(a, y, 3.6, c.main)
+        out += wire([(0, y), (112, y)], c.soft, 1) + wire([(a, y), (b, y)], c.line, 2.5) + circle(b, y, 3, c.page, c.mark, 1.4) + circle(a, y, 3.6, c.main)
     return out
 
 
@@ -160,25 +180,56 @@ def puzzle(c) -> str:
     return out
 
 
-FIGURES = {
-    "echogesture": ("EchoGesture", ("217 of 258 test videos", "read correctly"), echogesture),
-    "wafersense": ("WaferSense AI", ("292 of 307 test parts", "judged correctly"), wafersense),
-    "climatepred": ("ClimatePred AI", ("Closer than a simple guess", "in all six cities"), climatepred),
-    "smarthealth": ("SmartHealth AI", ("Chest pain is never", "marked as routine"), smarthealth),
-    "kdbank": ("KDBank", ("Two payments at once", "can't overdraw"), kdbank),
-    "airguard": ("AirGuard TN", ("Live air quality for", "all 38 districts"), airguard),
-    "careerzero": ("CAREER//ZERO", ("Topics return just before", "you forget them"), careerzero),
-    "puzzle": ("8 Puzzle Solver", ("Same answer from a ninth", "of the search"), puzzle),
+# file: name, what it does in two lines, tools, result, what the result means in two lines, figure
+PROJECTS = {
+    "echogesture": ("EchoGesture", ("Reads 100 American Sign Language words from a", "camera. No video is stored or sent."), "PyTorch, MediaPipe, ONNX, JavaScript", "84.1%", ("of 258 real test", "videos read right"), echogesture),
+    "wafersense": ("WaferSense AI", ("Finds defects on chip packages, measures them,", "and decides pass, rework or scrap."), "YOLO11, U-Net, FastAPI, Streamlit", "95.1%", ("of 307 generated", "test parts right"), wafersense),
+    "climatepred": ("ClimatePred AI", ("Predicts tomorrow's highest temperature in six", "Tamil Nadu cities, and shows why."), "XGBoost, scikit-learn, SHAP. Team of five", "1.0 °C", ("average error on", "days it never saw"), climatepred),
+    "smarthealth": ("SmartHealth AI", ("Turns symptoms into a clear report. The code checks", "the AI's answer. Information, not a diagnosis."), "Python, Flask, a language model on Groq", "4", ("urgency levels, chest", "pain never the lowest"), smarthealth),
+    "kdbank": ("KDBank", ("An online bank with transfers, statements, one-time", "codes and a staff page. No real money."), "Java 17, Servlets, JSP, SQL, Docker", "1 of 2", ("transfers paid when", "money covers one"), kdbank),
+    "airguard": ("AirGuard TN", ("Live air quality and a 24-hour forecast, with health", "advice for people at higher risk."), "Python, Flask, JavaScript, Open-Meteo", "38", ("districts, all of", "Tamil Nadu"), airguard),
+    "careerzero": ("CAREER//ZERO", ("A placement-prep game that brings a topic back", "just as you start to forget it."), "Python, Pygame, SQLite", "70%", ("memory left when a", "topic comes back"), careerzero),
+    "puzzle": ("8 Puzzle Solver", ("Solves the sliding puzzle in three ways, plays back", "every move and compares them."), "Python, Flask, JavaScript", "1/9", ("of the search that", "BFS needs, with A*"), puzzle),
 }
 
 
-def figures(c) -> None:
-    w, h = 400, 116
-    for file, (name, finding, draw) in FIGURES.items():
-        body = rect(0.5, 0.5, w - 1, h - 1, c.paper, c.line, 1) + rect(0, 0, 6, h, c.main) + text(name, 26, 41, 24, c.ink, font=BOLD)
-        body += "".join(text(line, 26, 69 + i * 22, 17, c.grey) for i, line in enumerate(finding))
-        body += f'<g transform="translate(266 22)">{draw(c)}</g>'
-        picture(HERE / "assets" / f"{file}.svg", w, h, f"{name}. {' '.join(finding)}.", body)
+def projects(c, mode: str) -> None:
+    """Two pictures for each project, side by side: the project (opens the code) and its live demo."""
+    w, h, side = 740, 148, 140
+    for file, (name, about, tools, result, meaning, draw) in PROJECTS.items():
+        body = text(name, 0, 34, 27, c.ink, font=BOLD)
+        body += "".join(text(line, 0, 63 + i * 23, 17.5, c.grey) for i, line in enumerate(about)) + text(tools, 0, 118, 15.5, c.main)
+        body += f'<g transform="translate(436 32)">{draw(c)}</g>'
+        body += text(result, 590, 46, 32, c.ink) + "".join(text(line, 590, 74 + i * 20, 15.5, c.grey) for i, line in enumerate(meaning))
+        body = f'<g transform="translate(0 7)">{body}</g>' + rect(0, h - 1, w, 1, c.line)
+        picture(HERE / "assets" / f"{file}{mode}.svg", w, h, f"{name}. {' '.join(about)} Result: {result} {' '.join(meaning)}. Built with {tools}.", body)
+    button = rect(0, h - 1, side, 1, c.line) + rect(18.75, 39.75, 120.5, 38.5, "none", c.main, 1.2) + text("Live demo", 79, 65, 16.5, c.ink, "middle", BOLD)
+    picture(HERE / "assets" / f"demo{mode}.svg", side, h, "Live demo", button)
+
+
+# ---------------------------------------------------------------- skills and contact
+SKILLS = (
+    ("Computer vision", "YOLO11, U-Net, MediaPipe, OpenCV", "WaferSense AI, EchoGesture"),
+    ("Machine learning", "PyTorch, scikit-learn, XGBoost, SHAP", "EchoGesture, ClimatePred AI"),
+    ("Python back ends", "Flask, FastAPI", "AirGuard TN, SmartHealth AI"),
+    ("Java", "Servlets, JSP, JUnit, Maven", "KDBank"),
+    ("Databases", "MySQL, PostgreSQL, SQLite", "KDBank, CAREER//ZERO"),
+    ("Shipping", "Docker, GitHub Actions, Vercel, Render", "KDBank, AirGuard TN"),
+)
+
+
+def skills(c, mode: str) -> None:
+    row, w = 46, 880
+    body = text("Skill", 0, 20, 15, c.grey) + text("Tools", 230, 20, 15, c.grey) + text("Used in", 600, 20, 15, c.grey)
+    for i, (skill, tools, used) in enumerate(SKILLS):
+        y = 34 + i * row
+        body += rect(0, y, w, 1, c.line) + text(skill, 0, y + 30, 18, c.ink, font=BOLD) + text(tools, 230, y + 30, 18, c.main) + text(used, 600, y + 30, 18, c.grey)
+    picture(HERE / "assets" / f"skills{mode}.svg", w, 34 + len(SKILLS) * row, " ".join(f"{s}: {t}, used in {u}." for s, t, u in SKILLS), body)
+
+
+def contact(c, mode: str) -> None:
+    for name in ("Email", "LinkedIn", "Portfolio"):
+        picture(HERE / "assets" / f"{name.lower()}{mode}.svg", 280, 52, name, rect(0.75, 0.75, 278.5, 50.5, "none", c.main, 1.2) + text(name, 140, 32, 18, c.ink, "middle", BOLD))
 
 
 # ---------------------------------------------------------------- the activity chart
@@ -196,28 +247,28 @@ def contributions(token: str) -> tuple[int, list]:
     return calendar["totalContributions"], weeks
 
 
-def activity(c, total: int, weeks: list, path: Path) -> None:
+def activity(c, mode: str, total: int, weeks: list, folder: Path) -> None:
     """One column for each week."""
-    w, h, left, right, base, tall = 960, 270, 34, 926, 218, 130
-    step, most = (right - left) / len(weeks), max(max(n for _, n in weeks), 1)
-    body = rect(0.75, 0.75, w - 1.5, h - 1.5, c.paper, c.line, 1.5) + text(f"{total} contributions in the last year", left, 48, 30, c.ink, font=BOLD)
-    body += wire([(left, base), (right, base)], c.line, 1.5)
+    w, h, base, tall = 880, 218, 180, 108
+    step, most = w / len(weeks), max(max(n for _, n in weeks), 1)
+    body = text(str(total), 0, 32, 32, c.ink) + text("contributions in the last year", 10 + 19.4 * len(str(total)), 32, 17.5, c.grey) + rect(0, base, w, 1, c.line)
     peak, month = max(range(len(weeks)), key=lambda i: weeks[i][1]), None
     for i, (day, n) in enumerate(weeks):
-        x, size = left + i * step, max(n / most * tall, 3 if n else 0)
-        body += rect(x + 1.5, base - size, step - 3, size, c.mark if i == peak else c.main) if n else ""
+        x, size = i * step, max(n / most * tall, 2 if n else 0)
+        body += rect(x + 2.5, base - size, step - 5, size, c.mark if i == peak else c.main) if n else ""
         if day.month != month and day.day <= 7 and i < len(weeks) - 1:
-            body += text(f"{day:%b}", x + 1.5, 246, 18, c.grey)
+            body += text(f"{day:%b}", x + 2, 206, 15.5, c.grey)
         month = day.month
     label = f"{weeks[peak][1]} in the best week"
-    body += text(label, min(max(left + (peak + 0.5) * step, 130), right - 90), base - tall - 10, 19, c.mark, "middle")
-    picture(path, w, h, f"{total} contributions in the last year, one column for each week. {label}.", body)
+    body += text(label, min(max((peak + 0.5) * step, 80), w - 80), base - tall - 10, 15.5, c.ink, "middle")
+    picture(folder / f"activity{mode}.svg", w, h, f"{total} contributions in the last year, one column for each week. {label}.", body)
 
 
 if __name__ == "__main__":
     numbers = contributions(os.environ["GITHUB_TOKEN"]) if sys.argv[1:2] == ["activity"] else None
-    if numbers:
-        activity(COLOURS, *numbers, Path(sys.argv[2]) / "activity.svg")
-    else:
-        banner(COLOURS)
-        figures(COLOURS)
+    for mode, colours in MODES.items():
+        if numbers:
+            activity(colours, mode, *numbers, Path(sys.argv[2]))
+        else:
+            for draw in (banner, projects, skills, contact):
+                draw(colours, mode)
