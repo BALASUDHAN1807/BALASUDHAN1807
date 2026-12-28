@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.py, .github/workflows/activity.yml]
+    paths: [build.py, scenes.py, .github/workflows/activity.yml]
 
 permissions:
   contents: write
@@ -32,6 +32,6 @@ jobs:
           git checkout --orphan output
           git rm -rfq .
           cp "$RUNNER_TEMP"/activity/*.svg .
-          git add activity.svg activity-dark.svg
+          git add activity.svg
           git commit -qm "Activity chart"
           git push -f origin output
